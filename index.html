@@ -230,7 +230,7 @@ const fd=d=>new Date(d+'T12:00:00').toLocaleDateString('en-GB',{weekday:'long',d
 const fn=n=>String(n),pl=(n,w)=>n+' '+w+(n==1?'':'s');
 const q=s=>JSON.stringify(s).replace(/'/g,'').replace(/"/g,'&quot;');
 // App version — bump APP_VER here AND the cache name in sw.js on every release.
-const APP_VER='gym-v26';
+const APP_VER='gym-v27';
 
 // ---------- body parts
 const A={uc:'Upper chest',um:'Mid chest',ul:'Lower chest',lat:'Lats',row:'Mid back',trap:'Traps',lb:'Lower back',sf:'Front delts',sm:'Side delts',sr:'Rear delts',tri:'Triceps',bi:'Biceps',fa:'Forearms',ff:'Forearm flexors',fb:'Forearm extensors',abs:'Abs',obl:'Obliques',nf:'Neck (front)',nb:'Neck (back)',quad:'Quads',ham:'Hamstrings',glu:'Glutes',add:'Adductors',abd:'Abductors',calf:'Calves',tib:'Tibialis'};
@@ -609,7 +609,6 @@ function hist(){const ds=[...new Set([...Object.keys(grp(db.logs)),...Object.key
  if(db.bph.length)h+=`<button class="prog" onclick="go('slides',{n:0})"><span style="font-size:26px">🧍</span><div><b>Progress photos</b><small>${pl(db.bph.length,'photo')} · newest to oldest</small></div><svg class="chev" viewBox="0 0 24 24" style="stroke:#fff"><path d="M9 6l6 6-6 6"/></svg></button>`;
  h+=histCharts();
  if(!ds.length)h+='<div class="empty">No records yet</div>';
- h+=ds.map(d=>{const L=dayEnt(d),dd=dayOf(d);return`<button class="li" onclick="go('dlog',{d:'${d}',o:'hist'})"><span class="num">${+d.slice(8)}</span><div><b>${fd(d)}</b><small>${dd?dd.n+' · ':''}${pl(L.length,'exercise')}${bpFor(d)==d?' · 🧍 photo':''}</small></div>${CH}</button>`}).join('');
  return h+(Object.keys(db.arch).length?`<button class="btn" onclick="go('arch')">Old records</button>`:'')}
 // ---------- progress photo slideshow (newest → oldest)
 let SL=[],ST=0;
