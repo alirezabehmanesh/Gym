@@ -205,6 +205,9 @@ label.f input,label.f select{display:block;width:100%;margin-top:6px;padding:13p
 .ss .cap{position:absolute;left:0;right:0;bottom:0;padding:30px 16px 14px;background:linear-gradient(transparent,rgba(0,0,0,.6));color:#fff}
 .ss .cap b{display:block;font-size:17px}.ss .cap small{color:#dde3f2}
 .ssn{display:flex;gap:10px;margin-top:12px}.ssn .btn{margin:0}
+.chart{width:100%;height:auto;display:block;margin:8px 0 2px}
+.chart text{font-size:10px;fill:#7b869d}
+.repin .wwrap{margin-top:2px}
 </style></head><body><div id="app"></div>
 <script>
 // ---------- helpers
@@ -251,7 +254,7 @@ for(const a of [...PUP,...PLO]){const all=Object.keys(E).filter(i=>{const p=E[i]
 const defDays=()=>DD.map(([n,p],j)=>({id:'d'+(j+1),n,parts:p.split(' ').map(a=>({a,ex:[...(DEF[a]||[])]}))}));
 
 // ---------- data recorded so far (from backup 2026-11-09)
-const SEED={"inc":[{"d":"2026-10-25","p":"","w":["23+5","29","29+5"],"ok":true,"r":null},{"d":"2026-11-03","p":"d1","w":["29","29+5","36"],"ok":true,"r":null}],"fly":[{"d":"2026-10-25","p":"","w":["25","32","39"],"ok":true,"r":null},{"d":"2026-11-03","p":"d1","w":["32","39","45"],"ok":true,"r":null}],"lat":[{"d":"2026-10-25","p":"","w":["39","39+2.3","45"],"ok":true,"r":null},{"d":"2026-11-03","p":"d1","w":["39+2.3","45","45+2.3"],"ok":false,"r":9}],"lr":[{"d":"2026-10-25","p":"","w":["2.3","2.3","4.5"],"ok":false,"r":4},{"d":"2026-11-03","p":"d1","w":["2.3","2.3","4.5"],"ok":false,"r":7}],"cr":[{"d":"2026-10-25","p":"","w":["45","45+2.3","50"],"ok":true,"r":null},{"d":"2026-11-04","p":"d2","w":["45+2.3","50","50+2.3"],"ok":false,"r":9}],"nf":[{"d":"2026-10-25","p":"","w":["5","5","7.5"],"ok":true,"r":null},{"d":"2026-11-04","p":"d2","w":["5","7.5","10"],"ok":false,"r":8}],"row":[{"d":"2026-10-25","p":"","w":["29","36","43"],"ok":true,"r":null}],"sh":[{"d":"2026-10-25","p":"","w":["36","38.3","40.5"],"ok":true,"r":null}],"cp":[{"d":"2026-10-25","p":"","w":["27.2","32","33.3"],"ok":true,"r":null}],"hy":[{"d":"2026-10-25","p":"","w":["16"],"ok":true,"r":null}],"fo":[{"d":"2026-10-25","p":"","w":["20.3","22.5","24.8","11.3","13.5","15.8"],"ok":true,"r":null}],"rd":[{"d":"2026-10-25","p":"","w":["25","32","39"],"ok":false,"r":8}],"tp":[{"d":"2026-10-25","p":"","w":["14","18","23"],"ok":true,"r":null},{"d":"2026-11-03","p":"d1","w":["14","18","23"],"ok":true,"r":null}],"bc":[{"d":"2026-10-25","p":"","w":["11.3","13.5","15.8"],"ok":true,"r":null},{"d":"2026-11-03","p":"d1","w":["13.5","15.8","18"],"ok":false,"r":8}],"wc":[{"d":"2026-10-25","p":"","w":["6.8","9","11.3"],"ok":true,"r":null}],"bar":[{"d":"2026-10-25","p":"","w":["30","35","40"],"ok":true,"r":null},{"d":"2026-11-03","p":"d1","w":["35","40","45"],"ok":false,"r":7}],"nb":[{"d":"2026-10-25","p":"","w":["5","5","7.5"],"ok":true,"r":null}],"lp":[{"d":"2026-10-25","p":"","w":["60","70","80"],"ok":true,"r":null},{"d":"2026-11-04","p":"d2","w":["70","80","90"],"ok":true,"r":null}],"le":[{"d":"2026-10-25","p":"","w":["35","40","45"],"ok":true,"r":null},{"d":"2026-11-04","p":"d2","w":["39","45","52"],"ok":false,"r":7}],"gt":[{"d":"2026-10-25","p":"","w":["15","17.5","20"],"ok":true,"r":null},{"d":"2026-11-04","p":"d2","w":["17.5","20","22.5"],"ok":true,"r":null}],"ad":[{"d":"2026-10-25","p":"","w":["23","29","36"],"ok":true,"r":null},{"d":"2026-11-04","p":"d2","w":["29","36","43"],"ok":false,"r":6}],"pl":[{"d":"2026-10-25","p":"","w":["36","41","45"],"ok":true,"r":null},{"d":"2026-11-04","p":"d2","w":["41","45","50"],"ok":true,"r":null}],"sc":[{"d":"2026-10-25","p":"","w":["20","30","40"],"ok":true,"r":null},{"d":"2026-11-04","p":"d2","w":["30","40","50"],"ok":true,"r":null}],"hk":[{"d":"2026-10-25","p":"","w":["40","50","60"],"ok":true,"r":null}],"sl":[{"d":"2026-10-25","p":"","w":["40","45","50"],"ok":true,"r":null}],"hl":[{"d":"2026-10-25","p":"","w":["45","52","59"],"ok":true,"r":null}],"ab":[{"d":"2026-10-25","p":"","w":["36","43","50"],"ok":true,"r":null}],"sp":[{"d":"2026-11-03","p":"d1","w":["18+5","23","23+5"],"ok":true,"r":null}],"gk":[{"d":"2026-10-25","p":"","w":["27","32","36"],"ok":true,"r":null}]};
+const SEED={"inc":[{"d":"2026-10-25","p":"","w":["23+5","29","29+5"],"ok":true,"r":null},{"d":"2026-11-03","p":"d1","w":["29","29+5","36"],"ok":true,"r":null}],"fly":[{"d":"2026-10-25","p":"","w":["25","32","39"],"ok":true,"r":null},{"d":"2026-11-03","p":"d1","w":["32","39","45"],"ok":true,"r":null}],"lat":[{"d":"2026-10-25","p":"","w":["39","39+2.3","45"],"ok":true,"r":null},{"d":"2026-11-03","p":"d1","w":["39+2.3","45","45+2.3"],"ok":false,"r":9}],"lr":[{"d":"2026-10-25","p":"","w":["2.3","2.3","4.5"],"ok":false,"r":4},{"d":"2026-11-03","p":"d1","w":["2.3","2.3","4.5"],"ok":false,"r":7}],"cr":[{"d":"2026-10-25","p":"","w":["45","45+2.3","50"],"ok":true,"r":null},{"d":"2026-11-04","p":"d2","w":["45+2.3","50","50+2.3"],"ok":false,"r":9}],"nf":[{"d":"2026-10-25","p":"","w":["5","5","7.5"],"ok":true,"r":null},{"d":"2026-11-04","p":"d2","w":["5","7.5","10"],"ok":false,"r":8}],"row":[{"d":"2026-10-25","p":"","w":["29","36","43"],"ok":true,"r":null}],"sh":[{"d":"2026-10-25","p":"","w":["36","38.3","40.5"],"ok":true,"r":null}],"cp":[{"d":"2026-10-25","p":"","w":["27.2","32","33.3"],"ok":true,"r":null}],"hy":[{"d":"2026-10-25","p":"","w":["16"],"ok":true,"r":null}],"fo":[{"d":"2026-10-25","p":"","w":["20.3","22.5","24.8","11.3","13.5","15.8"],"ok":true,"r":null}],"rd":[{"d":"2026-10-25","p":"","w":["25","32","39"],"ok":false,"r":8}],"tp":[{"d":"2026-10-25","p":"","w":["14","18","23"],"ok":true,"r":null},{"d":"2026-11-03","p":"d1","w":["14","18","23"],"ok":true,"r":null}],"bc":[{"d":"2026-10-25","p":"","w":["11.3","13.5","15.8"],"ok":true,"r":null},{"d":"2026-11-03","p":"d1","w":["13.5","15.8","18"],"ok":false,"r":8}],"wc":[{"d":"2026-10-25","p":"","w":["6.8","9","11.3"],"ok":true,"r":null}],"bar":[{"d":"2026-10-25","p":"","w":["30","35","40"],"ok":true,"r":null},{"d":"2026-11-03","p":"d1","w":["35","40","45"],"ok":false,"r":7}],"nb":[{"d":"2026-10-25","p":"","w":["5","5","7.5"],"ok":true,"r":null}],"lp":[{"d":"2026-10-25","p":"","w":["60","70","80"],"ok":true,"r":null},{"d":"2026-11-04","p":"d2","w":["70","80","90"],"ok":true,"r":null}],"le":[{"d":"2026-10-25","p":"","w":["35","40","45"],"ok":true,"r":null},{"d":"2026-11-04","p":"d2","w":["39","45","52"],"ok":false,"r":7}],"gt":[{"d":"2026-10-25","p":"","w":["15","17.5","20"],"ok":true,"r":null},{"d":"2026-11-04","p":"d2","w":["17.5","20","22.5"],"ok":true,"r":null}],"ad":[{"d":"2026-10-25","p":"","w":["23","29","36"],"ok":true,"r":null},{"d":"2026-11-04","p":"d2","w":["29","36","43"],"ok":false,"r":6}],"pl":[{"d":"2026-10-25","p":"","w":["36","41","45"],"ok":true,"r":null},{"d":"2026-11-04","p":"d2","w":["41","45","50"],"ok":true,"r":null}],"sc":[{"d":"2026-10-25","p":"","w":["20","30","40"],"ok":true,"r":null},{"d":"2026-11-04","p":"d2","w":["30","40","50"],"ok":true,"r":null}],"hk":[{"d":"2026-10-25","p":"","w":["40","50","60"],"ok":true,"r":null}],"sl":[{"d":"2026-10-25","p":"","w":["40","45","50"],"ok":true,"r":null}],"hl":[{"d":"2026-10-25","p":"","w":["45","52","59"],"ok":true,"r":null}],"ab":[{"d":"2026-10-25","p":"","w":["36","43","50"],"ok":true,"r":null}],"sp":[{"d":"2026-11-03","p":"d1","w":["18+5","23","23+5"],"ok":true,"r":null}],"gk":[{"d":"2026-10-25","p":"","w":["27","32","36"],"ok":true,"r":null}],"tw":[{"d":"2026-11-08","p":"d4","w":["0"],"rp":[[45,30,25]],"ok":false,"r":null}]};
 
 // ---------- storage & migration
 function migrate(x){x=x&&typeof x=='object'?x:{};x.logs=x.logs||{};x.cx=x.cx||{};x.mu=x.mu||{};x.ov=x.ov||{};x.days=x.days||[];x.bk=x.bk||'';
@@ -274,6 +277,7 @@ function migrate(x){x=x&&typeof x=='object'?x:{};x.logs=x.logs||{};x.cx=x.cx||{}
  if(x.v<6){['chin','sar'].forEach(id=>delete x.cx[id]);x.days.forEach(d=>d.parts.forEach(p=>(DEF[p.a]||[]).forEach(i=>{if(!p.ex.includes(i))p.ex.push(i)})));x.rdef=120;delete x.rmin;x.rest={};x.v=6}
  x.mx=x.mx||{};x.rest=x.rest||{};x.sc=x.sc||{};x.del=x.del||{};x.bph=x.bph||[];x.fdone=x.fdone||{};delete x.step;delete x.ov.fo;
  if(!(x.v>=7)){x.arch=x.arch||{};for(const id in x.logs){const o=x.logs[id].filter(e=>!e.rp);if(o.length)x.arch[id]=(x.arch[id]||[]).concat(o);x.logs[id]=x.logs[id].filter(e=>e.rp);if(!x.logs[id].length)delete x.logs[id]}x.v=7}
+ if(x.v<8){if(!(x.logs.tw||[]).length&&!(x.arch.tw||[]).length){x.logs.tw=[{d:"2026-11-08",p:"d4",w:["0"],rp:[[45,30,25]],ok:false,t:Date.parse("2026-11-08T12:00:00")}]}x.v=8}
  x.arch=x.arch||{};
  for(const id in x.logs)x.logs[id].sort((a,b)=>a.d<b.d?-1:a.d>b.d?1:(a.t||0)-(b.t||0));
  return x}
@@ -295,6 +299,8 @@ const dy=k=>db.days.find(d=>d.id==k);
 // max reps per exercise (weight stays the same until all 3 sets reach it)
 const MXD={};[[10,'fbb ibb bar smr smdl smg sml smgm da chin'],[12,'inc pic cp3 cp vb sp csp sp3 lat pll plr row csr hk lp hl ps'],[15,'fly cf sar bc hc bcb tp to le pl sl hy pt gt gk cut sh smt cr ccr wc pal lr lrd dsl rd fp rcf'],[20,'ad ab sc scr fo fob nf nb ti tw']].forEach(([n,s])=>s.split(' ').forEach(i=>MXD[i]=n));
 const SIDE=['sar','gk','pal'];
+const NW=['tw'];
+const isNW=id=>NW.includes(id);
 const mx=id=>+db.mx[id]||MXD[id]||12;
 const side=id=>SIDE.includes(id)||!!(db.cx[id]&&db.cx[id][3]);
 const lanes=id=>md(id)=='f'?['Front','Back']:[''];
@@ -321,11 +327,11 @@ const scOf=id=>db.sc[id]||SCD[id]||'P2';
 const scVals=id=>{const c=scOf(id),v=SV[c];return(!db.sc[id]||db.sc[id]==SCD[id])&&CAP[id]?v.filter(x=>x<=CAP[id]):v};
 const unit=id=>{const c=scOf(id);return c=='P2'?'kg per side':c=='DB'?'kg per dumbbell':'kg'};
 const near=(V,x)=>{if(x===''||x==null)return -1;const n=nw(x);let b=0;V.forEach((y,k)=>{if(Math.abs(y-n)<Math.abs(V[b]-n))b=k});return b};
-const nextW=id=>{const l=lst(id),V=scVals(id),s=AST.includes(id)?-1:1,up=isN(l)&&l.ok;return lastW(id).map(x=>{const k=near(V,x);if(k<0)return String(V[0]);return String(V[Math.max(0,Math.min(V.length-1,k+(up?s:0)))])})};
-const okReps=(id,e)=>e.rp.every(a=>a.length==3&&a.every(r=>r>=mx(id)));
+const nextW=id=>{if(isNW(id))return['0'];const l=lst(id),V=scVals(id),s=AST.includes(id)?-1:1,up=isN(l)&&l.ok;return lastW(id).map(x=>{const k=near(V,x);if(k<0)return String(V[0]);return String(V[Math.max(0,Math.min(V.length-1,k+(up?s:0)))])})};
+const okReps=(id,e)=>!isNW(id)&&e.rp.every(a=>a.length==3&&a.every(r=>r>=mx(id)));
 const reps=a=>(a||[]).map(fn).join('·');
 const fw=(id,l)=>!l?'':md(id)=='f'&&l.w.length>3?l.w.slice(0,3).join(' / ')+'  |  '+l.w.slice(3).join(' / '):l.w.join(' / ');
-const logTxt=(id,e)=>{if(!e)return'No history';if(isN(e)){const L=lanes(id);return e.w.map((w,j)=>(L[j]?L[j]+' ':'')+w+' × '+(e.ok?'👍':reps(e.rp[j]))).join('  |  ')}return fw(id,e)+' '+(e.ok?'👍':'· '+fn(e.r??'?'))};
+const logTxt=(id,e)=>{if(!e)return'No history';if(isN(e)){const L=lanes(id);return isNW(id)?e.rp.map((a,j)=>(L[j]?L[j]+' ':'')+reps(a)+' reps').join('  |  '):e.w.map((w,j)=>(L[j]?L[j]+' ':'')+w+' × '+(e.ok?'👍':reps(e.rp[j]))).join('  |  ')}return fw(id,e)+' '+(e.ok?'👍':'· '+fn(e.r??'?'))};
 function stat(id){if(tod(id))return['✓ Today','ok'];const l=lst(id);if(!l)return['New',''];if(isN(l))return l.ok?['👍 Heavier','up']:[reps(l.rp[0]),'w'];return l.ok?['👍','up']:[fn(l.r??'?')+' reps','w']}
 const RO=[60,90,120,150,180];
 const restOf=id=>+db.rest[id]||+db.rdef||120;
@@ -355,6 +361,9 @@ const CH='<svg class="chev" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg>';
 
 // ---------- wheel picker
 const WH=40,WV={};let WT=0;
+const REPS=[];for(let i=0;i<=60;i++)REPS.push(i);
+const repPh=(id,last)=>{const M=mx(id);if(isNW(id))return last==null?'—':String(last);if(last==null)return String(M);return last<M?last+' of '+M:String(M)};
+const hitM=(id,r)=>!isNW(id)&&r!=null&&r>=mx(id);
 const wheel=(id,vals,cur,lab)=>{WV[id]=vals;let k=typeof cur=='number'?cur:near(vals,cur);if(k<0)k=0;return`<div class="wheel" id="${id}" data-i="${k}" onscroll="whs(this)"><div class="wpad"></div>${vals.map((x,j)=>`<div class="wi ${j==k?'on':''}" onclick="whTo('${id}',${j})">${lab?lab(x):x}</div>`).join('')}<div class="wpad"></div></div>`};
 const whs=el=>{const k=Math.max(0,Math.min(WV[el.id].length-1,Math.round(el.scrollTop/WH)));if(+el.dataset.i!=k){el.dataset.i=k;el.querySelectorAll('.wi').forEach((x,j)=>x.classList.toggle('on',j==k))}};
 const whTo=(id,k)=>{const el=$('#'+id);el.scrollTo({top:k*WH,behavior:'smooth'})};
@@ -381,6 +390,7 @@ function home(){const n=db.days.length,bkd=db.bk?(Date.parse(D())-Date.parse(db.
  if(P.length)h+=`<button class="btn pri big" style="margin-top:18px" onclick="finDay('${d.id}')">Finish workout day</button>`;
  return h}
 const finDay=k=>{const n=Object.values(db.logs).filter(L=>L.some(e=>e.d==D())).length;if(!n&&!confirm('Nothing logged today yet. Finish the day anyway?'))return;db.fdone[D()]={k,t:Date.now()};db.sel=null;save();go('dlog',{d:D(),o:'home'})};
+const finLog=d=>{const dd=dayOf(d);if(!dd||!db.days.length)return tab('home');const j=db.days.indexOf(dd),nx=db.days[(j+1)%db.days.length];db.sel={d:D(),id:nx.id};save();tab('home')};
 const tg=a=>{OPEN=OPEN==a?null:a;MORE=null;render(1)},tm=a=>{MORE=MORE==a?null:a;render(1)};
 const pickDay=k=>{db.sel=k?{d:D(),id:k}:null;OPEN=null;save();render()};
 
@@ -397,16 +407,18 @@ const histBlock=id=>{const hs=(db.logs[id]||[]).slice(-6).reverse(),ar=db.arch[i
  (ar.length?`<button class="btn sm" onclick="OLDX=OLDX==v.i?null:v.i;render(1)">Old records (${fn(ar.length)})</button>`+(OLDX==id?`<div class="card" style="padding:6px 16px">${ar.slice().reverse().map(x=>`<div class="hl"><span class="mute">${fd(x.d)}</span><span class="w">${logTxt(id,x)}</span></div>`).join('')}</div>`:''):'')};
 let OLDX=null;
 function lastBlock(id){const l=lst(id),L=lanes(id),M=mx(id);if(!l||!isN(l))return`<b class="mute" style="font-size:14px">No records yet</b>`;
- return L.map((ln,j)=>`<div>${ln?`<small>${ln}</small>`:''}<div class="pills">${l.ok?'<span class="rp g">👍</span>':[0,1,2].map(s=>{const r=(l.rp[j]||[])[s];return`<span class="rp ${r>=M?'g':''}">${r==null?'—':fn(r)}</span>`}).join('')}</div></div>`).join('')+`<small>${fd(l.d)}</small>`}
+ return L.map((ln,j)=>`<div>${ln?`<small>${ln}</small>`:''}<div class="pills">${l.ok?'<span class="rp g">👍</span>':[0,1,2].map(s=>{const r=(l.rp[j]||[])[s];return`<span class="rp ${hitM(id,r)?'g':''}">${r==null?'—':fn(r)}</span>`}).join('')}</div></div>`).join('')+`<small>${fd(l.d)}</small>`}
 
 // ---------- exercise intro page (before starting)
+const weightKv=(id,W,L)=>isNW(id)?`<div class="kv"><small>Weight</small><b>Bodyweight</b> <small>· no weight · reps to failure</small></div>`:`<div class="kv"><small>Weight this session</small><div class="wrow">${L.map((ln,j)=>`<div>${ln?`<small>${ln}</small>`:''}<div class="wwrap">${wheel('nw'+j,scVals(id),W[j])}</div></div>`).join('')}</div><span class="unit">${unit(id)}</span></div>`;
+const runWeightCard=(id,r,L)=>isNW(id)?`<div class="wcard"><div><small>Working weight</small><b>Bodyweight</b> <span class="mute">· no weight · to failure</span></div></div>`:`<div class="wcard"><div><small>Working weight</small>${L.map((ln,j)=>`<b>${r.w[j]}</b> <span class="mute">${unit(id)}${ln?' · '+ln:''}</span>`).join('<br>')}</div><button class="gearb" onclick="ew()">${GE}</button></div>`;
 function intro(){const id=v.i,e=X(id),L=lanes(id),W=nextW(id),r=db.run,l=lst(id),ro=[...new Set([...RO,restOf(id)])].sort((a,b)=>a-b);
  let h=hdr('',backEx(),'',dchip());
  h+=`<h2 class="exn" dir="ltr">${e[0]}</h2>${chips(id)}<a class="yt" href="${YT(id)}" target="_blank" rel="noopener">${YTI}Watch on YouTube</a>`;
  h+=`<div class="intro"><div id="ph" class="pbig" onclick="pz()"></div><div class="icol">
-  <div class="kv"><small>Max reps</small><b>${fn(mx(id))}</b> <small>× 3 sets${side(id)?' · per side':''}</small></div>
+  <div class="kv"><small>Max reps</small>${isNW(id)?'<b>To failure</b>':`<b>${fn(mx(id))}</b>`} <small>× 3 sets${side(id)?' · per side':''}</small></div>
   <div class="kv"><small>Last result</small>${lastBlock(id)}</div>
-  <div class="kv"><small>Weight this session</small><div class="wrow">${L.map((ln,j)=>`<div>${ln?`<small>${ln}</small>`:''}<div class="wwrap">${wheel('nw'+j,scVals(id),W[j])}</div></div>`).join('')}</div><span class="unit">${unit(id)}</span></div>
+  ${weightKv(id,W,L)}
  </div></div>`;
  h+=`<div class="restrow"><label>Rest<select onchange="db.rest[v.i]=+this.value;save()">${ro.map(s=>`<option value="${s}" ${s==restOf(id)?'selected':''}>${fn(s)} sec</option>`).join('')}</select></label><button class="gearb" onclick="ged('in')">${GE}</button></div>`;
  h+=`<button class="btn pri big" onclick="start()">${r&&r.id==id?'Continue exercise':'Start'}</button>`;
@@ -414,7 +426,7 @@ function intro(){const id=v.i,e=X(id),L=lanes(id),W=nextW(id),r=db.run,l=lst(id)
  return h+histBlock(id)}
 function start(){const id=v.i,r=db.run;if(r&&r.id==id)return go('run',ctx());
  if(r&&!confirm('"'+X(r.id)[0]+'" is in progress. Drop it and start this one?'))return;
- const w=lanes(id).map((_,j)=>String(whVal('nw'+j)));
+ const w=isNW(id)?['0']:lanes(id).map((_,j)=>String(whVal('nw'+j)));
  stopTick();db.run={id,k:v.k||'',a:v.a||'',o:v.o||'lib',d:D(),w,rp:lanes(id).map(()=>[]),set:0,ph:'set'};save();go('run',ctx())}
 
 // ---------- set / rest screens
@@ -424,14 +436,14 @@ function run(){const r=db.run;if(!r)return intro();const id=r.id,L=lanes(id),M=m
  h+=`<div class="dots">${[0,1,2].map(j=>`<i class="${j<r.set||(j==r.set&&r.ph=='rest')?'dn':j==r.set?'on':''}"></i>`).join('')}</div>`;
  if(r.ph=='set'){
   h+=`<div class="stt">Set ${SN[r.set]}</div>`;
-  h+=`<div class="prev">${pvv?'Last time in this set: '+L.map((ln,j)=>(ln?ln+' ':'')+fn((pvv.rp[j]||[])[r.set]??'—')).join(' · ')+' reps':'No history for this set'} · max ${fn(M)}${side(id)?' (per side)':''}</div>`;
-  h+=`<div class="wcard"><div><small>Working weight</small>${L.map((ln,j)=>`<b>${r.w[j]}</b> <span class="mute">${unit(id)}${ln?' · '+ln:''}</span>`).join('<br>')}</div><button class="gearb" onclick="ew()">${GE}</button></div>`;
-  h+=L.map((ln,j)=>{const b=pvv&&(pvv.rp[j]||[])[r.set]!=null?pvv.rp[j][r.set]:M;return`<div class="repin"><small>Reps done${ln?' · '+ln:''}</small><div class="rstp"><button onclick="rq(${j},-1)">−</button><input id="rp${j}" type="number" inputmode="numeric" data-b="${b}" placeholder="${b}" value="${r.rp[j][r.set]??''}"><button onclick="rq(${j},1)">+</button></div></div>`}).join('');
+  h+=`<div class="prev">${pvv?'Last time in this set: '+L.map((ln,j)=>(ln?ln+' ':'')+repPh(id,(pvv.rp[j]||[])[r.set])).join(' · ')+' reps':'No history for this set'}${isNW(id)?' · to failure':' · max '+fn(M)}${side(id)?' (per side)':''}</div>`;
+  h+=runWeightCard(id,r,L);
+  h+=L.map((ln,j)=>{const last=pvv&&(pvv.rp[j]||[])[r.set]!=null?pvv.rp[j][r.set]:null;const cur=r.rp[j][r.set]!=null?r.rp[j][r.set]:(last!=null?last:M);return`<div class="repin"><small>Reps done${ln?' · '+ln:''}</small><div class="wwrap">${wheel('rp'+j,REPS,String(cur))}</div><span class="unit">reps · last: ${repPh(id,last)}</span></div>`}).join('');
   h+=`<button class="btn pri big" onclick="doneSet()">${r.set<2?'Rest':'Finish exercise'}</button>`;
  }else{const left=r.re-Date.now(),dn=left<=0;
   h+=`<div class="stt" style="font-size:24px">${dn?'Rest over':'Rest'}</div>`;
   h+=`<div class="ringw ${dn?'dn pop':'breath'}"><svg viewBox="0 0 240 240"><defs><linearGradient id="rgd" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3a55ff"/><stop offset="1" stop-color="#8fa0ff"/></linearGradient></defs><circle class="rb" cx="120" cy="120" r="104"/><circle id="rr" class="rf" cx="120" cy="120" r="104" stroke-dasharray="${RC2}" stroke-dashoffset="${dn?0:RC2*(1-left/(r.rt*1000))}"/></svg><div class="ctr"><b id="rn" dir="ltr">${dn?'✓':tf(Math.ceil(left/1000))}</b><small>${dn?'Ready for set '+SN[r.set+1]:'of '+tf(r.rt)+(r.rt<60?' sec':'')}</small></div></div>`;
-  h+=`<div class="prev">Set ${SN[r.set]} logged: ${L.map((ln,j)=>(ln?ln+' ':'')+fn(r.rp[j][r.set])).join(' · ')} reps at <span class="wv">${r.w.join(' / ')}</span> ${unit(id)}</div>`;
+  h+=`<div class="prev">Set ${SN[r.set]} logged: ${L.map((ln,j)=>(ln?ln+' ':'')+fn(r.rp[j][r.set])).join(' · ')} reps at ${isNW(id)?'Bodyweight':`<span class="wv">${r.w.join(' / ')}</span> ${unit(id)}`}</div>`;
   h+=`<div class="brow"><button ${dn?'id="nx" class="btn pri pop"':'class="btn"'} onclick="${dn?'nextSet()':'skipRest()'}">${dn?'Start set '+SN[r.set+1]:'Skip rest'}</button><button class="btn red" onclick="cancelRun()">Cancel exercise</button></div>`;
  }
  return h+(r.ph=='set'?`<button class="skip" style="margin-top:22px;color:#c0392b" onclick="cancelRun()">Cancel this exercise</button>`:'')}
@@ -440,7 +452,7 @@ const ew=()=>{const r=db.run,L=lanes(r.id),o=document.createElement('div');o.cla
  o.innerHTML=`<div class="sheet"><b>Weight for all 3 sets</b><small>${unit(r.id)}</small><div class="wrow">${L.map((ln,j)=>`<div>${ln?`<small>${ln}</small>`:''}<div class="wwrap">${wheel('mw'+j,scVals(r.id),r.w[j])}</div></div>`).join('')}</div><div class="brow"><button class="btn" onclick="this.closest('.modal').remove()">Cancel</button><button class="btn pri" onclick="ewSave()">Save</button></div></div>`;
  document.body.appendChild(o);initWheels()};
 const ewSave=()=>{const r=db.run;lanes(r.id).forEach((_,j)=>r.w[j]=String(whVal('mw'+j)));$('.modal').remove();save();render()};
-function doneSet(){const r=db.run,L=lanes(r.id),vals=L.map((_,j)=>$('#rp'+j).value.trim());
+function doneSet(){const r=db.run,L=lanes(r.id),vals=L.map((_,j)=>String(whVal('rp'+j)));
  if(vals.some(x=>x===''||isNaN(+x)))return alert('Enter the reps for this set');
  vals.forEach((x,j)=>r.rp[j][r.set]=Math.max(0,Math.round(+x)));
  if(r.set<2){r.ph='rest';r.rt=restOf(r.id);r.rs=Date.now();r.re=r.rs+r.rt*1000;r.fd=0;save();try{AC=AC||new(window.AudioContext||window.webkitAudioContext)();AC.resume()}catch(e){}askN();lock();startTick();render()}
@@ -455,18 +467,18 @@ const cancelRun=()=>{if(!confirm('Cancel this exercise? Nothing will be saved.')
 // ---------- exercise result page (after finishing)
 // last session block (shown on the exercise page under Start)
 function lastSession(id){const l=lst(id),L=lanes(id),M=mx(id);if(!l||!isN(l))return'';
- let h=`<div class="sec">Last session · ${fd(l.d)}</div><div class="wcard"><div><small>Last weight</small>${L.map((ln,j)=>`<b>${l.w[j]}</b> <span class="mute">${unit(id)}${ln?' · '+ln:''}</span>`).join('<br>')}</div></div>`;
- h+=L.map((ln,j)=>`<div class="sec">Reps per set${ln?' · '+ln:''} · max ${fn(M)}${side(id)?' (per side)':''}</div><div class="res">${[0,1,2].map(s=>{const x=(l.rp[j]||[])[s];return`<div class="rbx ${x>=M?'g':''}">Set ${fn(s+1)}<b>${x==null?'—':fn(x)}</b></div>`}).join('')}</div>`).join('');
- return h+(l.ok?`<div class="hint ok big">🎉 You hit max reps. Next time, ${AST.includes(id)?'reduce the assist weight':'increase the weight'}.</div>`:`<div class="hint">Keep this weight until all 3 sets reach ${fn(M)} reps.</div>`)}
+ let h=`<div class="sec">Last session · ${fd(l.d)}</div><div class="wcard"><div><small>Last weight</small>${isNW(id)?'<b>Bodyweight</b> <span class="mute">· no weight</span>':L.map((ln,j)=>`<b>${l.w[j]}</b> <span class="mute">${unit(id)}${ln?' · '+ln:''}</span>`).join('<br>')}</div></div>`;
+ h+=L.map((ln,j)=>`<div class="sec">Reps per set${ln?' · '+ln:''}${isNW(id)?' · to failure':' · max '+fn(M)}${side(id)?' (per side)':''}</div><div class="res">${[0,1,2].map(s=>{const x=(l.rp[j]||[])[s];return`<div class="rbx ${hitM(id,x)?'g':''}">Set ${fn(s+1)}<b>${x==null?'—':fn(x)}</b></div>`}).join('')}</div>`).join('');
+ return h+(isNW(id)?`<div class="hint">Reps to failure — count every rep and record it each set.</div>`:l.ok?`<div class="hint ok big">🎉 You hit max reps. Next time, ${AST.includes(id)?'reduce the assist weight':'increase the weight'}.</div>`:`<div class="hint">Keep this weight until all 3 sets reach ${fn(M)} reps.</div>`)}
 const rsec=s=>s==null?'—':s>=60?tf(s):s+' sec';
 // completion log (shown right after finishing an exercise)
 function done(){const id=v.i,e=X(id),l=tod(id)||lst(id),L=lanes(id),M=mx(id);if(!l||!isN(l))return intro();
  const tot=l.rp.flat().reduce((a,b)=>a+(b||0),0);
  let h=hdr('Exercise complete','',fd(l.d));
  h+=`<div class="sumh"><div id="ph" class="thumb" onclick="pz()">📷</div><div style="flex:1;min-width:0"><h2 class="exn" dir="ltr">${e[0]}</h2>${chips(id)}</div></div>`;
- h+=`<div class="wcard"><div><small>Weight</small>${L.map((ln,j)=>`<b>${l.w[j]}</b> <span class="mute">${unit(id)}${ln?' · '+ln:''}</span>`).join('<br>')}</div><div style="flex:none;text-align:right"><small>Total reps</small><b>${tot}</b></div></div>`;
- h+=`<div class="card tl">`+[0,1,2].map(s=>`<div class="tlr"><span class="tln">Set ${s+1}</span><span>${L.map((ln,j)=>{const x=(l.rp[j]||[])[s];return`${ln?`<small class="mute">${ln} </small>`:''}<span class="rp ${x>=M?'g':''}">${x==null?'—':x} reps</span>`}).join(' ')}</span></div>`+(s<2?`<div class="tlr rst"><span>⏱ Rest</span><span>${rsec((l.rt||[])[s])}${l.rest?` <small class="mute">/ ${rsec(l.rest)} planned</small>`:''}</span></div>`:'')).join('')+`</div>`;
- h+=l.ok?`<div class="hint ok big">🎉 You hit max reps in all 3 sets. Next time, ${AST.includes(id)?'reduce the assist weight':'increase the weight'}.</div>`:`<div class="hint">Keep this weight until all 3 sets reach ${fn(M)} reps.</div>`;
+ h+=`<div class="wcard"><div><small>Weight</small>${isNW(id)?'<b>Bodyweight</b> <span class="mute">· no weight</span>':L.map((ln,j)=>`<b>${l.w[j]}</b> <span class="mute">${unit(id)}${ln?' · '+ln:''}</span>`).join('<br>')}</div><div style="flex:none;text-align:right"><small>Total reps</small><b>${tot}</b></div></div>`;
+ h+=`<div class="card tl">`+[0,1,2].map(s=>`<div class="tlr"><span class="tln">Set ${s+1}</span><span>${L.map((ln,j)=>{const x=(l.rp[j]||[])[s];return`${ln?`<small class="mute">${ln} </small>`:''}<span class="rp ${hitM(id,x)?'g':''}">${x==null?'—':x} reps</span>`}).join(' ')}</span></div>`+(s<2?`<div class="tlr rst"><span>⏱ Rest</span><span>${rsec((l.rt||[])[s])}${l.rest?` <small class="mute">/ ${rsec(l.rest)} planned</small>`:''}</span></div>`:'')).join('')+`</div>`;
+ h+=isNW(id)?`<div class="hint">Reps to failure — well done, every rep counted.</div>`:l.ok?`<div class="hint ok big">🎉 You hit max reps in all 3 sets. Next time, ${AST.includes(id)?'reduce the assist weight':'increase the weight'}.</div>`:`<div class="hint">Keep this weight until all 3 sets reach ${fn(M)} reps.</div>`;
  return h+`<button class="btn pri big" onclick="tab('home')">Back to Workout</button><button class="btn sm" onclick="gin()">View exercise</button>`}
 
 // ---------- edit exercise
@@ -476,10 +488,10 @@ function edit(){const id=v.i,e=X(id),m=mus(id),og=(l,t)=>`<optgroup label="${t}"
  <a class="gs" target="_blank" href="https://www.google.com/search?tbm=isch&q=${encodeURIComponent(e[0]+' exercise')}">Search images on Google</a>
  <label class="f">Exercise name<input id="en" value="${e[0].replace(/"/g,'&quot;')}"></label>
  <label class="f">Target muscle<select id="em"><option value="">—</option>${og(MUP,'Upper body')}${og(MLO,'Lower body')}</select></label>
- <label class="f">Max reps per set<select id="ex">${mo.map(n=>`<option value="${n}" ${n==mx(id)?'selected':''}>${fn(n)} reps</option>`).join('')}</select></label>
+ <label class="f">Max reps per set</label><div class="wwrap">${wheel('exw',mo,String(mx(id)),x=>fn(x)+' reps')}</div>
  <label class="f">Weight scale<button class="info" onclick="event.preventDefault();go('guide',{...ctx(),f:v.f,b:'edit'})">!</button></label><div class="wwrap wide">${wheel('esc',SCK,SCK.indexOf(scOf(id)),k=>k+' · '+SCN[k])}</div>
  <button class="btn pri" onclick="se('${id}')">Save</button><button class="btn" onclick="rs('${id}')">Restore defaults</button><button class="btn danger" onclick="delEx('${id}')">Delete exercise</button>`}
-const se=id=>{const b=E[id]||db.cx[id];db.ov[id]={n:$('#en').value.trim()||b[0]};db.mu[id]=$('#em').value;const x=+$('#ex').value;if(x&&x!=MXD[id])db.mx[id]=x;else delete db.mx[id];const c=whVal('esc');if(c&&c!=SCD[id])db.sc[id]=c;else delete db.sc[id];save();go(v.f||'in',ctx())};
+const se=id=>{const b=E[id]||db.cx[id];db.ov[id]={n:$('#en').value.trim()||b[0]};db.mu[id]=$('#em').value;const x=+whVal('exw');if(x&&x!=MXD[id])db.mx[id]=x;else delete db.mx[id];const c=whVal('esc');if(c&&c!=SCD[id])db.sc[id]=c;else delete db.sc[id];save();go(v.f||'in',ctx())};
 const rs=id=>{delete db.ov[id];delete db.mu[id];delete db.mx[id];delete db.sc[id];delete db.rest[id];save();render()};
 const delEx=id=>{if(!confirm('Delete "'+X(id)[0]+'"? It disappears from exercise lists and the rotation. Its records stay in History.'))return;db.del[id]=1;db.days.forEach(d=>d.parts.forEach(p=>{p.ex=p.ex.filter(i=>i!=id)}));if(db.run&&db.run.id==id){db.run=null;stopTick()}save();v.o=='home'?tab('home'):tab('lib')};
 const guide=()=>hdr('Weight scales',`go('${v.b||'edit'}',${q(ctx())})`,'Pick one for each exercise in its ⚙️ settings')+SCK.map(c=>`<div class="card"><div class="gcode"><b>${c}</b><span>${SCN[c]}</span></div><small style="display:block">${SCH[c]}</small><div class="gvals">${SV[c].map(x=>`<span>${x}</span>`).join('')}</div></div>`).join('');
@@ -518,9 +530,9 @@ function add(){const og=(l,t)=>`<optgroup label="${t}">${l.map(a=>`<option value
  return hdr('New exercise',v.k?`go('pick',{k:'${v.k}',a:'${v.a}'})`:`go('lib')`)+`<label class="f">Body part<select id="ar">${og(PUP,'Upper body')}${og(PLO,'Lower body')}</select></label><label class="f">Exercise name<input id="nm"></label>
  <label class="f">Weight scale<button class="info" onclick="event.preventDefault();go('guide',{b:'add',k:v.k,a:v.a})">!</button></label><div class="wwrap wide">${wheel('asc',SCK,0,k=>k+' · '+SCN[k])}</div>
  <label class="f">Type<select id="md"><option value="3">One weight</option><option value="f">Two weights (front & back)</option></select></label>
- <label class="f">Max reps per set<select id="mxr">${[6,8,10,12,15,20,25,30].map(n=>`<option value="${n}" ${n==12?'selected':''}>${fn(n)} reps</option>`).join('')}</select></label>
+ <label class="f">Max reps per set</label><div class="wwrap">${wheel('mxw',[6,8,10,12,15,20,25,30],'12',x=>fn(x)+' reps')}</div>
  <label class="f" style="display:flex;align-items:center;gap:10px"><input id="sd" type="checkbox" style="width:22px;height:22px;margin:0">Reps are counted per side</label><button class="btn pri" onclick="addx()">Add</button>`}
-function addx(){const n=$('#nm').value.trim();if(!n)return alert('Enter an exercise name');const id='c'+Date.now(),a=$('#ar').value;db.cx[id]=[n,a,$('#md').value,$('#sd').checked?1:0];db.mx[id]=+$('#mxr').value;db.sc[id]=whVal('asc');db.mu[id]=a=='fa'?'ff':a;
+function addx(){const n=$('#nm').value.trim();if(!n)return alert('Enter an exercise name');const id='c'+Date.now(),a=$('#ar').value;db.cx[id]=[n,a,$('#md').value,$('#sd').checked?1:0];db.mx[id]=+whVal('mxw');db.sc[id]=whVal('asc');db.mu[id]=a=='fa'?'ff':a;
  db.days.forEach(d=>d.parts.forEach(p=>{if(pool(p.a).includes(id)&&!p.ex.includes(id))p.ex.push(id)}));save();v.k?go('pick',{k:v.k,a:v.a}):go('lib')}
 
 // ---------- history & settings
@@ -542,16 +554,24 @@ function dlog(){const d=v.d,L=dayEnt(d),dd=dayOf(d),bp=bpFor(d),sets=L.reduce((a
  h+=`<div class="dl"><div id="bph" class="bph" onclick="bpz()"><span>🧍</span><small>${bp?'':'Add this week’s photo<br>(after Day 4)'}</small></div><div class="dls">
   <div class="st2"><small>Exercises</small><b>${L.length}</b></div><div class="st2"><small>Sets</small><b>${sets}</b></div><div class="st2"><small>Total reps</small><b>${reps}</b></div><div class="st2"><small>Max reps hit</small><b>${hits} 👍</b></div></div></div>`;
  h+=`<input id="bpf" type="file" accept="image/*" hidden onchange="sbp('${bp||d}',this.files[0])"><div class="phb"><button class="btn sm" onclick="$('#bpf').click()">${bp?'Change photo':'Add photo'}</button>${bp?`<button class="btn sm red" onclick="rbp('${bp}')">Remove photo</button>`:''}</div>`;
+ if(db.fdone[d])h+=`<button class="btn pri big" onclick="finLog('${d}')">Finish</button>`;
  if(bp&&bp!=d)h+=`<small class="mute" style="display:block;margin:-2px 4px 8px">Weekly photo from ${fd(bp)}</small>`;
  if(parts.length)h+=`<div class="chips">${parts.map(x=>`<span class="c2 gr">${x}</span>`).join('')}</div>`;
  if(!L.length)h+='<div class="empty">No exercises logged on this day</div>';
  h+=L.map(([i,e])=>{const M=mx(i),Ln=lanes(i);return`<div class="exl"><div class="t"><b dir="ltr" onclick='go("in",{i:"${i}",o:"lib"})'>${X(i)[0]}</b>${e.ok?'<span class="tag up">👍</span>':''}<button class="mini x" onclick="delRec('h','${i}','${d}')">Delete</button></div>
-  ${e.rp?`<div class="m">${e.w.map((w,j)=>`${Ln[j]?Ln[j]+' ':''}${w} ${unit(i)}`).join(' · ')}${e.rt&&e.rt.length?' · rest '+e.rt.map(rsec).join(', '):''}</div><div class="pills">${e.rp.map((a,j)=>(Ln[j]?`<small class="mute">${Ln[j]}</small>`:'')+a.map(r=>`<span class="rp ${r>=M?'g':''}">${r}</span>`).join('')).join(' ')}</div>`:`<div class="m">${logTxt(i,e)}</div>`}</div>`}).join('');
+  ${e.rp?`<div class="m">${isNW(i)?'Bodyweight · no weight':e.w.map((w,j)=>`${Ln[j]?Ln[j]+' ':''}${w} ${unit(i)}`).join(' · ')}${e.rt&&e.rt.length?' · rest '+e.rt.map(rsec).join(', '):''}</div><div class="pills">${e.rp.map((a,j)=>(Ln[j]?`<small class="mute">${Ln[j]}</small>`:'')+a.map(r=>`<span class="rp ${hitM(i,r)?'g':''}">${r}</span>`).join('')).join(' ')}</div>`:`<div class="m">${logTxt(i,e)}</div>`}</div>`}).join('');
  if(L.length)h+=`<button class="more" style="color:#c0392b;text-align:center;border:0" onclick="delDay('h','${d}')">Delete all records for this day</button>`;
  return h}
+const GROUPS=[{id:'chest',n:'Chest',mus:['uc','um','ul']},{id:'arms',n:'Arms',mus:['bi','tri']},{id:'fore',n:'Forearms',mus:['ff','fb','fa']},{id:'neck',n:'Neck',mus:['nf','nb']},{id:'back',n:'Back',mus:['lat','row','trap','lb']},{id:'abs',n:'Abs',mus:['abs','obl']},{id:'thigh',n:'Thighs',mus:['quad','ham','glu','add','abd']},{id:'calf',n:'Calves',mus:['calf','tib']},{id:'shoulder',n:'Shoulders',mus:['sf','sm','sr']}];
+const groupOf=id=>{const ms=X(id)[1].split(',');for(const g of GROUPS)if(ms.some(m=>g.mus.includes(m)))return g;const m=mus(id);return GROUPS.find(g=>g.mus.includes(m))||null};
+function groupSeries(){const by={};GROUPS.forEach(g=>by[g.id]={});const add=(id,e)=>{const g=groupOf(id);if(!g)return;const o=by[g.id][e.d]=by[g.id][e.d]||{d:e.d,vol:0,sets:0,reps:0};if(isN(e)){e.rp.forEach((lane,j)=>lane.forEach(r=>{o.vol+=(isNW(id)?1:nw(e.w[j]||e.w[0]||0))*(r||0);o.reps+=(r||0);o.sets+=1}))}else{const M=mx(id);e.w.forEach((w,s)=>{const r=(!e.ok&&e.r!=null&&s==e.w.length-1)?e.r:M;o.vol+=(isNW(id)?1:nw(w))*r;o.reps+=r;o.sets+=1})}};for(const id in db.logs)db.logs[id].forEach(e=>add(id,e));for(const id in db.arch)db.arch[id].forEach(e=>add(id,e));return GROUPS.map(g=>({g,pts:Object.values(by[g.id]).sort((a,b)=>a.d<b.d?-1:1)}))}
+function chartSVG(pts){const W=380,H=120,PL=38,PR=10,PT=12,PB=20,iw=W-PL-PR,ih=H-PT-PB,vs=pts.map(p=>p.vol),mxv=Math.max.apply(null,vs),mnv=Math.min.apply(null,vs),rg=(mxv-mnv)||1,X=i=>PL+(pts.length==1?iw/2:iw*i/(pts.length-1)),Y=v=>PT+ih-(v-mnv)/rg*ih,dpts=pts.map((p,i)=>X(i).toFixed(1)+','+Y(p.vol).toFixed(1)).join(' '),area='M'+PL+','+(PT+ih)+' L'+pts.map((p,i)=>X(i).toFixed(1)+' '+Y(p.vol).toFixed(1)).join(' L')+' L'+X(pts.length-1)+','+(PT+ih)+' Z';return`<svg class="chart" viewBox="0 0 ${W} ${H}" role="img" aria-label="Progress chart"><line x1="${PL}" y1="${PT}" x2="${PL}" y2="${PT+ih}" stroke="#e8ecf5"/><line x1="${PL}" y1="${PT+ih}" x2="${W-PR}" y2="${PT+ih}" stroke="#e8ecf5"/><text x="${PL-4}" y="${PT+4}" text-anchor="end">${Math.round(mxv)}</text><text x="${PL-4}" y="${PT+ih}" text-anchor="end">${Math.round(mnv)}</text><polygon points="${area}" fill="#eef1ff"/><polyline points="${dpts}" fill="none" stroke="#3a55ff" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>${pts.map((p,i)=>`<circle cx="${X(i)}" cy="${Y(p.vol)}" r="3.5" fill="#3a55ff" stroke="#fff" stroke-width="1.5"/>`).join('')}<text x="${PL}" y="${H-4}">${pts[0].d.slice(5)}</text><text x="${W-PR}" y="${H-4}" text-anchor="end">${pts[pts.length-1].d.slice(5)}</text></svg>`}
+function histCharts(){const S=groupSeries();return`<div class="sec">Progress by body part</div>`+S.map(({g,pts})=>{const lt=pts[pts.length-1],ft=pts[0],tr=pts.length>1&&ft&&ft.vol?Math.round((lt.vol-ft.vol)/ft.vol*100):0;return`<div class="card"><div class="gh"><b>${g.n}</b>${pts.length>1?`<span class="tag ${tr>=0?'up':''}">${tr>=0?'+':''}${tr}%</span>`:''}</div><small class="mute">${g.mus.map(k=>A[k]).join(' · ')}</small>${pts.length?chartSVG(pts)+`<div class="hl"><span class="mute">${pl(pts.length,'training day')} · latest ${fd(lt.d)}</span><span class="w">${Math.round(lt.vol).toLocaleString('en-GB')} kg · ${lt.sets} sets</span></div>`:`<div class="empty">No records yet</div>`}</div>`}).join('')+`<button class="btn pri" onclick="go('days')">Training days</button>`}
+function daysPage(){const ds=[...new Set([...Object.keys(grp(db.logs)),...Object.keys(db.fdone)])].sort().reverse();let h=hdr('Training days',`tab('hist')`,pl(ds.length,'workout day'));if(!ds.length)h+='<div class="empty">No training days recorded yet</div>';h+=ds.map(d=>{const L=dayEnt(d),dd=dayOf(d);return`<button class="li" onclick="go('dlog',{d:'${d}',o:'hist'})"><span class="num">${+d.slice(8)}</span><div><b>${fd(d)}</b><small>${dd?dd.n+' · ':''}${pl(L.length,'exercise')}${bpFor(d)==d?' · 🧍 photo':''}</small></div>${CH}</button>`}).join('');return h}
 function hist(){const ds=[...new Set([...Object.keys(grp(db.logs)),...Object.keys(db.fdone)])].sort().reverse();
  let h=hdr('History','',pl(ds.length,'workout day'));
  if(db.bph.length)h+=`<button class="prog" onclick="go('slides',{n:0})"><span style="font-size:26px">🧍</span><div><b>Progress photos</b><small>${pl(db.bph.length,'photo')} · newest to oldest</small></div><svg class="chev" viewBox="0 0 24 24" style="stroke:#fff"><path d="M9 6l6 6-6 6"/></svg></button>`;
+ h+=histCharts();
  if(!ds.length)h+='<div class="empty">No records yet</div>';
  h+=ds.map(d=>{const L=dayEnt(d),dd=dayOf(d);return`<button class="li" onclick="go('dlog',{d:'${d}',o:'hist'})"><span class="num">${+d.slice(8)}</span><div><b>${fd(d)}</b><small>${dd?dd.n+' · ':''}${pl(L.length,'exercise')}${bpFor(d)==d?' · 🧍 photo':''}</small></div>${CH}</button>`}).join('');
  return h+(Object.keys(db.arch).length?`<button class="btn" onclick="go('arch')">Old records</button>`:'')}
@@ -617,8 +637,8 @@ document.addEventListener('visibilitychange',()=>{if(!document.hidden&&db.run&&d
 // ---------- shell
 const IC={home:'<path d="M13 2L4 14h7l-1 8 9-12h-7z"/>',prog:'<rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4v2h6V4M12 10v6M9 13h6"/>',lib:'<path d="M6 8v8M3 10v4M18 8v8M21 10v4M6 12h12"/>',hist:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',set:'<path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle cx="16" cy="7" r="2"/><circle cx="8" cy="17" r="2"/>'};
 const TABS=[['home','Workout'],['prog','Program'],['lib','Exercises'],['hist','History'],['set','Settings']];
-function render(keep){const y=keep&&$('main')?$('main').scrollTop:0,s=v.s,m={arch,home,prog,hist,lib,set:sett,add,edit,ex:intro,in:intro,done,run,guide,dlog,slides,day,parts,pick};
- if(s=='ex')v.s='in';if(['dlog','slides'].includes(s))v.tab=v.o=='home'?'home':'hist';if(s=='guide')v.tab=v.o=='home'?'home':v.o=='lib'||v.b=='add'?'lib':v.o?'prog':'lib';if(['ex','edit','in','run','done'].includes(s))v.tab=v.o=='home'?'home':v.o=='lib'?'lib':'prog';
+function render(keep){const y=keep&&$('main')?$('main').scrollTop:0,s=v.s,m={arch,home,prog,hist,lib,set:sett,add,edit,ex:intro,in:intro,done,run,guide,dlog,slides,day,parts,pick,days:daysPage};
+ if(s=='ex')v.s='in';if(['dlog','slides','days'].includes(s))v.tab=v.o=='home'?'home':'hist';if(s=='guide')v.tab=v.o=='home'?'home':v.o=='lib'||v.b=='add'?'lib':v.o?'prog':'lib';if(['ex','edit','in','run','done'].includes(s))v.tab=v.o=='home'?'home':v.o=='lib'?'lib':'prog';
  $('#app').innerHTML=`<main>${(m[s]||home)()}</main><nav>${TABS.map(([k,t])=>`<button class="${v.tab==k?'on':''}" onclick="tab('${k}')"><svg viewBox="0 0 24 24">${IC[k]}</svg>${t}</button>`).join('')}</nav>`;
  $('main').scrollTop=y;if(['ex','edit','in','done'].includes(s)){ph('');gi(v.i).then(u=>ph(u))}if(s=='run'&&db.run&&db.run.ph=='rest'&&db.run.re>Date.now())startTick();initWheels();
  if(s=='dlog'){BP='';const k=bpFor(v.d);if(k)gi('bp:'+k).then(u=>{const e=$('#bph');if(u&&e){BP=u;e.style.backgroundImage='url('+u+')';e.innerHTML=''}})}
