@@ -216,6 +216,8 @@ const D=()=>{const n=new Date();return new Date(n-n.getTimezoneOffset()*6e4).toI
 const fd=d=>new Date(d+'T12:00:00').toLocaleDateString('en-GB',{weekday:'long',day:'numeric',month:'long',year:'numeric'});
 const fn=n=>String(n),pl=(n,w)=>n+' '+w+(n==1?'':'s');
 const q=s=>JSON.stringify(s).replace(/'/g,'').replace(/"/g,'&quot;');
+// App version — bump APP_VER here AND the cache name in sw.js on every release.
+const APP_VER='gym-v24';
 
 // ---------- body parts
 const A={uc:'Upper chest',um:'Mid chest',ul:'Lower chest',lat:'Lats',row:'Mid back',trap:'Traps',lb:'Lower back',sf:'Front delts',sm:'Side delts',sr:'Rear delts',tri:'Triceps',bi:'Biceps',fa:'Forearms',ff:'Forearm flexors',fb:'Forearm extensors',abs:'Abs',obl:'Obliques',nf:'Neck (front)',nb:'Neck (back)',quad:'Quads',ham:'Hamstrings',glu:'Glutes',add:'Adductors',abd:'Abductors',calf:'Calves',tib:'Tibialis'};
@@ -257,7 +259,7 @@ const defDays=()=>DD.map(([n,p],j)=>({id:'d'+(j+1),n,parts:p.split(' ').map(a=>(
 const SEED={"inc":[{"d":"2026-10-25","p":"","w":["23+5","29","29+5"],"ok":true,"r":null},{"d":"2026-11-03","p":"d1","w":["29","29+5","36"],"ok":true,"r":null}],"fly":[{"d":"2026-10-25","p":"","w":["25","32","39"],"ok":true,"r":null},{"d":"2026-11-03","p":"d1","w":["32","39","45"],"ok":true,"r":null}],"lat":[{"d":"2026-10-25","p":"","w":["39","39+2.3","45"],"ok":true,"r":null},{"d":"2026-11-03","p":"d1","w":["39+2.3","45","45+2.3"],"ok":false,"r":9}],"lr":[{"d":"2026-10-25","p":"","w":["2.3","2.3","4.5"],"ok":false,"r":4},{"d":"2026-11-03","p":"d1","w":["2.3","2.3","4.5"],"ok":false,"r":7}],"cr":[{"d":"2026-10-25","p":"","w":["45","45+2.3","50"],"ok":true,"r":null},{"d":"2026-11-04","p":"d2","w":["45+2.3","50","50+2.3"],"ok":false,"r":9}],"nf":[{"d":"2026-10-25","p":"","w":["5","5","7.5"],"ok":true,"r":null},{"d":"2026-11-04","p":"d2","w":["5","7.5","10"],"ok":false,"r":8}],"row":[{"d":"2026-10-25","p":"","w":["29","36","43"],"ok":true,"r":null}],"sh":[{"d":"2026-10-25","p":"","w":["36","38.3","40.5"],"ok":true,"r":null}],"cp":[{"d":"2026-10-25","p":"","w":["27.2","32","33.3"],"ok":true,"r":null}],"hy":[{"d":"2026-10-25","p":"","w":["16"],"ok":true,"r":null}],"fo":[{"d":"2026-10-25","p":"","w":["20.3","22.5","24.8","11.3","13.5","15.8"],"ok":true,"r":null}],"rd":[{"d":"2026-10-25","p":"","w":["25","32","39"],"ok":false,"r":8}],"tp":[{"d":"2026-10-25","p":"","w":["14","18","23"],"ok":true,"r":null},{"d":"2026-11-03","p":"d1","w":["14","18","23"],"ok":true,"r":null}],"bc":[{"d":"2026-10-25","p":"","w":["11.3","13.5","15.8"],"ok":true,"r":null},{"d":"2026-11-03","p":"d1","w":["13.5","15.8","18"],"ok":false,"r":8}],"wc":[{"d":"2026-10-25","p":"","w":["6.8","9","11.3"],"ok":true,"r":null}],"bar":[{"d":"2026-10-25","p":"","w":["30","35","40"],"ok":true,"r":null},{"d":"2026-11-03","p":"d1","w":["35","40","45"],"ok":false,"r":7}],"nb":[{"d":"2026-10-25","p":"","w":["5","5","7.5"],"ok":true,"r":null}],"lp":[{"d":"2026-10-25","p":"","w":["60","70","80"],"ok":true,"r":null},{"d":"2026-11-04","p":"d2","w":["70","80","90"],"ok":true,"r":null}],"le":[{"d":"2026-10-25","p":"","w":["35","40","45"],"ok":true,"r":null},{"d":"2026-11-04","p":"d2","w":["39","45","52"],"ok":false,"r":7}],"gt":[{"d":"2026-10-25","p":"","w":["15","17.5","20"],"ok":true,"r":null},{"d":"2026-11-04","p":"d2","w":["17.5","20","22.5"],"ok":true,"r":null}],"ad":[{"d":"2026-10-25","p":"","w":["23","29","36"],"ok":true,"r":null},{"d":"2026-11-04","p":"d2","w":["29","36","43"],"ok":false,"r":6}],"pl":[{"d":"2026-10-25","p":"","w":["36","41","45"],"ok":true,"r":null},{"d":"2026-11-04","p":"d2","w":["41","45","50"],"ok":true,"r":null}],"sc":[{"d":"2026-10-25","p":"","w":["20","30","40"],"ok":true,"r":null},{"d":"2026-11-04","p":"d2","w":["30","40","50"],"ok":true,"r":null}],"hk":[{"d":"2026-10-25","p":"","w":["40","50","60"],"ok":true,"r":null}],"sl":[{"d":"2026-10-25","p":"","w":["40","45","50"],"ok":true,"r":null}],"hl":[{"d":"2026-10-25","p":"","w":["45","52","59"],"ok":true,"r":null}],"ab":[{"d":"2026-10-25","p":"","w":["36","43","50"],"ok":true,"r":null}],"sp":[{"d":"2026-11-03","p":"d1","w":["18+5","23","23+5"],"ok":true,"r":null}],"gk":[{"d":"2026-10-25","p":"","w":["27","32","36"],"ok":true,"r":null}],"tw":[{"d":"2026-11-08","p":"d4","w":["0"],"rp":[[45,30,25]],"ok":false,"r":null}]};
 
 // ---------- storage & migration
-function migrate(x){x=x&&typeof x=='object'?x:{};x.logs=x.logs||{};x.cx=x.cx||{};x.mu=x.mu||{};x.ov=x.ov||{};x.days=x.days||[];x.bk=x.bk||'';
+function migrate(x){x=x&&typeof x=='object'?x:{};x.logs=x.logs||{};x.cx=x.cx||{};x.mu=x.mu||{};x.ov=x.ov||{};x.days=x.days||[];x.bk=x.bk||'';x.ghbk=x.ghbk||'';x.ghbkErr=x.ghbkErr||'';x.ghon=x.ghon?1:0;
  if(x.logs.ch){x.logs.bar=(x.logs.bar||[]).concat(x.logs.ch);delete x.logs.ch}
  if(!(x.v>=2)){
   if(x.logs.gl){x.logs.gk=(x.logs.gk||[]).concat(x.logs.gl);delete x.logs.gl}
@@ -389,7 +391,7 @@ function home(){const n=db.days.length,bkd=db.bk?(Date.parse(D())-Date.parse(db.
   <div class="pl">${ex.map(i=>row(i,i==id)).join('')}${oth.length?`<button class="more" onclick="tm('${a}')">${MORE==a?'Hide other exercises':'Other exercises for this part ('+fn(oth.length)+')'}</button>${MORE==a?'<div class="oth">'+oth.map(i=>row(i,i==id)).join('')+'</div>':''}`:''}</div></div>`}).join('');
  if(P.length)h+=`<button class="btn pri big" style="margin-top:18px" onclick="finDay('${d.id}')">Finish workout day</button>`;
  return h}
-const finDay=k=>{const n=Object.values(db.logs).filter(L=>L.some(e=>e.d==D())).length;if(!n&&!confirm('Nothing logged today yet. Finish the day anyway?'))return;db.fdone[D()]={k,t:Date.now()};db.sel=null;save();go('dlog',{d:D(),o:'home'})};
+const finDay=k=>{const n=Object.values(db.logs).filter(L=>L.some(e=>e.d==D())).length;if(!n&&!confirm('Nothing logged today yet. Finish the day anyway?'))return;db.fdone[D()]={k,t:Date.now()};db.sel=null;save();ghAuto();go('dlog',{d:D(),o:'home'})};
 const finLog=d=>{const dd=dayOf(d);if(!dd||!db.days.length)return tab('home');const j=db.days.indexOf(dd),nx=db.days[(j+1)%db.days.length];db.sel={d:D(),id:nx.id};save();tab('home')};
 const tg=a=>{OPEN=OPEN==a?null:a;MORE=null;render(1)},tm=a=>{MORE=MORE==a?null:a;render(1)};
 const pickDay=k=>{db.sel=k?{d:D(),id:k}:null;OPEN=null;save();render()};
@@ -564,9 +566,30 @@ function dlog(){const d=v.d,L=dayEnt(d),dd=dayOf(d),bp=bpFor(d),sets=L.reduce((a
  return h}
 const GROUPS=[{id:'chest',n:'Chest',mus:['uc','um','ul']},{id:'arms',n:'Arms',mus:['bi','tri']},{id:'fore',n:'Forearms',mus:['ff','fb','fa']},{id:'neck',n:'Neck',mus:['nf','nb']},{id:'back',n:'Back',mus:['lat','row','trap','lb']},{id:'abs',n:'Abs',mus:['abs','obl']},{id:'thigh',n:'Thighs',mus:['quad','ham','glu','add','abd']},{id:'calf',n:'Calves',mus:['calf','tib']},{id:'shoulder',n:'Shoulders',mus:['sf','sm','sr']}];
 const groupOf=id=>{const ms=X(id)[1].split(',');for(const g of GROUPS)if(ms.some(m=>g.mus.includes(m)))return g;const m=mus(id);return GROUPS.find(g=>g.mus.includes(m))||null};
-function groupSeries(){const by={};GROUPS.forEach(g=>by[g.id]={});const add=(id,e)=>{const g=groupOf(id);if(!g)return;const o=by[g.id][e.d]=by[g.id][e.d]||{d:e.d,vol:0,sets:0,reps:0};if(isN(e)){e.rp.forEach((lane,j)=>lane.forEach(r=>{o.vol+=(isNW(id)?1:nw(e.w[j]||e.w[0]||0))*(r||0);o.reps+=(r||0);o.sets+=1}))}else{const M=mx(id);e.w.forEach((w,s)=>{const r=(!e.ok&&e.r!=null&&s==e.w.length-1)?e.r:M;o.vol+=(isNW(id)?1:nw(w))*r;o.reps+=r;o.sets+=1})}};for(const id in db.logs)db.logs[id].forEach(e=>add(id,e));for(const id in db.arch)db.arch[id].forEach(e=>add(id,e));return GROUPS.map(g=>({g,pts:Object.values(by[g.id]).sort((a,b)=>a.d<b.d?-1:1)}))}
-function chartSVG(pts){const W=380,H=120,PL=38,PR=10,PT=12,PB=20,iw=W-PL-PR,ih=H-PT-PB,vs=pts.map(p=>p.vol),mxv=Math.max.apply(null,vs),mnv=Math.min.apply(null,vs),rg=(mxv-mnv)||1,X=i=>PL+(pts.length==1?iw/2:iw*i/(pts.length-1)),Y=v=>PT+ih-(v-mnv)/rg*ih,dpts=pts.map((p,i)=>X(i).toFixed(1)+','+Y(p.vol).toFixed(1)).join(' '),area='M'+PL+','+(PT+ih)+' L'+pts.map((p,i)=>X(i).toFixed(1)+' '+Y(p.vol).toFixed(1)).join(' L')+' L'+X(pts.length-1)+','+(PT+ih)+' Z';return`<svg class="chart" viewBox="0 0 ${W} ${H}" role="img" aria-label="Progress chart"><line x1="${PL}" y1="${PT}" x2="${PL}" y2="${PT+ih}" stroke="#e8ecf5"/><line x1="${PL}" y1="${PT+ih}" x2="${W-PR}" y2="${PT+ih}" stroke="#e8ecf5"/><text x="${PL-4}" y="${PT+4}" text-anchor="end">${Math.round(mxv)}</text><text x="${PL-4}" y="${PT+ih}" text-anchor="end">${Math.round(mnv)}</text><polygon points="${area}" fill="#eef1ff"/><polyline points="${dpts}" fill="none" stroke="#3a55ff" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>${pts.map((p,i)=>`<circle cx="${X(i)}" cy="${Y(p.vol)}" r="3.5" fill="#3a55ff" stroke="#fff" stroke-width="1.5"/>`).join('')}<text x="${PL}" y="${H-4}">${pts[0].d.slice(5)}</text><text x="${W-PR}" y="${H-4}" text-anchor="end">${pts[pts.length-1].d.slice(5)}</text></svg>`}
-function histCharts(){const S=groupSeries();return`<div class="sec">Progress by body part</div>`+S.map(({g,pts})=>{const lt=pts[pts.length-1],ft=pts[0],tr=pts.length>1&&ft&&ft.vol?Math.round((lt.vol-ft.vol)/ft.vol*100):0;return`<div class="card"><div class="gh"><b>${g.n}</b>${pts.length>1?`<span class="tag ${tr>=0?'up':''}">${tr>=0?'+':''}${tr}%</span>`:''}</div><small class="mute">${g.mus.map(k=>A[k]).join(' · ')}</small>${pts.length?chartSVG(pts)+`<div class="hl"><span class="mute">${pl(pts.length,'training day')} · latest ${fd(lt.d)}</span><span class="w">${Math.round(lt.vol).toLocaleString('en-GB')} kg · ${lt.sets} sets</span></div>`:`<div class="empty">No records yet</div>`}</div>`}).join('')+`<button class="btn pri" onclick="go('days')">Training days</button>`}
+function best1RM(id,e){
+let best=0,sets=0;
+if(isN(e)){
+e.rp.forEach((lane,j)=>{
+const w=isNW(id)?1:nw(e.w[j]||e.w[0]||0);
+lane.forEach(r=>{
+r=+r||0;
+if(r>0){sets+=1;const v=w*(1+r/30);if(v>best)best=v}
+});
+});
+}else{
+const M=mx(id);
+const mids=md(id)=='f'?[e.w[1],e.w[4]]:[e.w[1]];
+const w0=Math.max.apply(null,mids.map(x=>nw(x||0)).concat([0]));
+const v=(isNW(id)?1:w0)*(1+M/30);
+if(v>best)best=v;
+sets+=(e.w||[]).length;
+}
+return{best,sets};
+}
+const CHART_FROM='2026-11-12';
+function groupSeries(){const per={},setsBy={};const add=(id,e)=>{if(!e.d||e.d<CHART_FROM)return;const b=best1RM(id,e);if(!(b.best>0))return;(per[id]=per[id]||{})[e.d]=Math.max(per[id][e.d]||0,b.best);(setsBy[id]=setsBy[id]||{})[e.d]=(setsBy[id][e.d]||0)+b.sets};for(const id in db.logs)db.logs[id].forEach(e=>add(id,e));const base={};for(const id in per)base[id]=per[id][Object.keys(per[id]).sort()[0]];const by={};GROUPS.forEach(g=>by[g.id]={});for(const id in per){const g=groupOf(id);if(!g)continue;for(const d in per[id]){const o=by[g.id][d]=by[g.id][d]||{d,idx:0,n:0,sets:0};o.idx+=per[id][d]/base[id]*100;o.n+=1;o.sets+=(setsBy[id][d]||0)}}return GROUPS.map(g=>({g,pts:Object.values(by[g.id]).map(o=>({d:o.d,idx:o.idx/o.n,n:o.n,sets:o.sets})).sort((a,b)=>a.d<b.d?-1:1)}))}
+function chartSVG(pts){const W=380,H=120,PL=38,PR=10,PT=12,PB=20,iw=W-PL-PR,ih=H-PT-PB,vs=pts.map(p=>p.idx),mxv=Math.max.apply(null,vs),mnv=Math.min.apply(null,vs),rg=(mxv-mnv)||1,X=i=>PL+(pts.length==1?iw/2:iw*i/(pts.length-1)),Y=v=>PT+ih-(v-mnv)/rg*ih,dpts=pts.map((p,i)=>X(i).toFixed(1)+','+Y(p.idx).toFixed(1)).join(' '),area='M'+PL+','+(PT+ih)+' L'+pts.map((p,i)=>X(i).toFixed(1)+' '+Y(p.idx).toFixed(1)).join(' L')+' L'+X(pts.length-1)+','+(PT+ih)+' Z';return`<svg class="chart" viewBox="0 0 ${W} ${H}" role="img" aria-label="Progress chart"><line x1="${PL}" y1="${PT}" x2="${PL}" y2="${PT+ih}" stroke="#e8ecf5"/><line x1="${PL}" y1="${PT+ih}" x2="${W-PR}" y2="${PT+ih}" stroke="#e8ecf5"/><text x="${PL-4}" y="${PT+4}" text-anchor="end">${Math.round(mxv)}</text><text x="${PL-4}" y="${PT+ih}" text-anchor="end">${Math.round(mnv)}</text><polygon points="${area}" fill="#eef1ff"/><polyline points="${dpts}" fill="none" stroke="#3a55ff" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>${pts.map((p,i)=>`<circle cx="${X(i)}" cy="${Y(p.idx)}" r="3.5" fill="#3a55ff" stroke="#fff" stroke-width="1.5"/>`).join('')}<text x="${PL}" y="${H-4}">${pts[0].d.slice(5)}</text><text x="${W-PR}" y="${H-4}" text-anchor="end">${pts[pts.length-1].d.slice(5)}</text></svg>`}
+function histCharts(){const S=groupSeries();return`<div class="sec">Progress by body part</div><div class="mute" style="margin:0 4px 6px">Charts start from 12 Nov 2026, when the current weight setup began.</div>`+S.map(({g,pts})=>{const lt=pts[pts.length-1],ft=pts[0],tr=pts.length>1&&ft&&ft.idx?Math.round((lt.idx-ft.idx)/ft.idx*100):0;return`<div class="card"><div class="gh"><b>${g.n}</b>${pts.length>1?`<span class="tag ${tr>=0?'up':''}">${tr>=0?'+':''}${tr}%</span>`:''}</div><small class="mute">${g.mus.map(k=>A[k]).join(' · ')}</small>${pts.length?chartSVG(pts)+`<div class="hl"><span class="mute">${pl(pts.length,'training day')} · latest ${fd(lt.d)}</span><span class="w">${Math.round(lt.idx)} · ${pl(lt.n,'exercise')} · ${lt.sets} sets</span></div>`:`<div class="empty">No records yet</div>`}</div>`}).join('')+`<button class="btn pri" onclick="go('days')">Training days</button>`}
 function daysPage(){const ds=[...new Set([...Object.keys(grp(db.logs)),...Object.keys(db.fdone)])].sort().reverse();let h=hdr('Training days',`tab('hist')`,pl(ds.length,'workout day'));if(!ds.length)h+='<div class="empty">No training days recorded yet</div>';h+=ds.map(d=>{const L=dayEnt(d),dd=dayOf(d);return`<button class="li" onclick="go('dlog',{d:'${d}',o:'hist'})"><span class="num">${+d.slice(8)}</span><div><b>${fd(d)}</b><small>${dd?dd.n+' · ':''}${pl(L.length,'exercise')}${bpFor(d)==d?' · 🧍 photo':''}</small></div>${CH}</button>`}).join('');return h}
 function hist(){const ds=[...new Set([...Object.keys(grp(db.logs)),...Object.keys(db.fdone)])].sort().reverse();
  let h=hdr('History','',pl(ds.length,'workout day'));
@@ -586,10 +609,17 @@ const arch=()=>hdr('Old records',`tab('hist')`,'Old model: different weight per 
 function sett(){return hdr('Settings')+`<div class="card"><b>Backup</b><small style="display:block">Includes your progress photos and exercise photos. Last backup: ${db.bk?fd(db.bk):'never'}</small></div>
  <button class="btn pri" onclick="exp()">Export backup</button><button class="btn" onclick="$('#f').click()">Restore from file</button>
  <input id="f" type="file" accept=".json,application/json" hidden onchange="imp(this.files[0])">
+ <div class="sec">GitHub auto-backup</div><div class="card"><b>Auto-backup to GitHub</b><small style="display:block">After you finish a training day, a data-only backup (no photos) is uploaded to <b>backups/gym-backup-latest.json</b> in ${GH_REPO} (branch main) — the same file is overwritten every time. The repo is public, so this file will be publicly visible.</small>
+ <label class="f">GitHub token<input id="ght" type="password" placeholder="Fine-grained token: Contents read/write for Gym only" autocomplete="off" autocapitalize="off" spellcheck="false"></label>
+ <small style="display:block">${ghTok()?'Token saved on this phone (hidden)':'No token saved yet — the token is stored only on this phone, never in a backup file.'}</small>
+ <div style="display:flex;gap:8px;margin-top:10px"><button class="btn sm" style="flex:1;margin:0" onclick="ghSaveTok()">Save token</button><button class="btn sm" style="flex:1;margin:0" onclick="ghClrTok()">Clear token</button></div>
+ <button class="btn" onclick="ghTest()">Backup to GitHub now</button>
+ <label style="display:flex;gap:8px;align-items:center;margin-top:6px;font-size:15px"><input type="checkbox" ${db.ghon?'checked':''} onchange="db.ghon=this.checked?1:0;save();if(db.ghon)ghAuto()"> Auto-backup after each finished training day</label>
+ <small style="display:block;margin-top:6px">Last GitHub backup: ${db.ghbk?fd(db.ghbk):'never'}${db.ghbkErr?' · Error: '+db.ghbkErr:''}</small></div>
  <div class="sec">Rest timer</div><div class="card"><b>Default rest time</b><small style="display:block">Used for exercises where you haven’t picked a different time.</small>
  <div class="restrow" style="margin:10px 0 0"><label style="box-shadow:none;padding:0;background:none">Rest<select onchange="db.rdef=+this.value;save()">${RO.map(s=>`<option value="${s}" ${s==(+db.rdef||120)?'selected':''}>${fn(s)} sec</option>`).join('')}</select></label></div></div>
  <div class="sec">Program</div><button class="btn" onclick="rdef()">Restore default 4-day program</button><button class="btn red" onclick="rall()">Reset everything to defaults</button>
- <p class="mute" style="text-align:center;margin-top:18px;font-size:12px">Gym Log · Version 19 · data is stored only on this phone</p>`}
+ <p class="mute" style="text-align:center;margin-top:18px;font-size:12px">Gym Log · Version ${APP_VER.replace('gym-v','')} · data is stored only on this phone</p>`}
 const rall=()=>{if(!confirm('Reset every part of the app to defaults?\n\n• Default 4-day program\n• Name, muscle, max reps, weight scale and rest time of every exercise\n• Deleted exercises come back\n• Exercises you created that have no records are deleted\n\nRecords, old records and photos are kept.'))return;
  stopTick();relLock();db.days=defDays();db.ov={};db.mu={};db.mx={};db.sc={};db.del={};db.rest={};db.rdef=120;db.sel=null;db.run=null;
  for(const id in db.cx)if(!(db.logs[id]||[]).length&&!(db.arch[id]||[]).length)delete db.cx[id];
@@ -598,6 +628,29 @@ const rall=()=>{if(!confirm('Reset every part of the app to defaults?\n\n• Def
 const rdef=()=>{if(confirm('Replace your workout days with the default 4-day program? Your history is kept.')){db.days=defDays();db.sel=null;save();tab('home')}};
 const allImg=async()=>{const d=await idb();if(!d)return{};return new Promise(r=>{const o={},rq=d.transaction('i').objectStore('i').openCursor();rq.onsuccess=()=>{const c=rq.result;if(c){o[c.key]=c.value;c.continue()}else r(o)};rq.onerror=()=>r(o)})};
 const clrImg=async()=>{const d=await idb();if(d)await new Promise(r=>{const tx=d.transaction('i','readwrite');tx.objectStore('i').clear();tx.oncomplete=r;tx.onerror=r})};
+// ---------- GitHub auto-backup (data only, no photos)
+// The token is stored ONLY in localStorage ('gym_gh_token') — never in db, never in a backup file, never in code.
+// Target: one single file, overwritten every time: backups/gym-backup-latest.json on branch main.
+const GH_REPO='alirezabehmanesh/Gym',GH_BRANCH='main',GH_PATH='backups/gym-backup-latest.json';
+const ghTok=()=>{try{return localStorage.getItem('gym_gh_token')||''}catch(e){return''}};
+const ghOn=()=>!!db.ghon&&!!ghTok();
+const b64=s=>{const u=new TextEncoder().encode(s);let b='';for(let i=0;i<u.length;i+=8192)b+=String.fromCharCode.apply(null,u.subarray(i,i+8192));return btoa(b)};
+async function ghUp(){ // upload the current data-only backup to GitHub; returns true/false, never throws
+ const t=ghTok();if(!t)return false;
+ try{
+  const body=JSON.stringify({...db,img:{}});
+  const url='https://api.github.com/repos/'+GH_REPO+'/contents/'+GH_PATH;
+  const H={Authorization:'Bearer '+t,Accept:'application/vnd.github+json'};
+  let sha='';try{const g=await fetch(url+'?ref='+GH_BRANCH,{headers:H});if(g.ok){const j=await g.json();sha=j.sha||''}}catch(e){}
+  const r=await fetch(url,{method:'PUT',headers:{...H,'Content-Type':'application/json'},body:JSON.stringify({message:'Auto backup '+D(),content:b64(body),branch:GH_BRANCH,...(sha?{sha}:{})})});
+  if(!r.ok)throw new Error('GitHub '+(r.status||'error'));
+  db.ghbk=D();db.ghbkErr='';save();return true;
+ }catch(e){db.ghbkErr=String(e&&e.message||e).slice(0,80);save();return false}
+}
+const ghAuto=()=>{if(!ghOn())return;ghUp().then(()=>{if(v.s=='set')render(1)})};
+const ghSaveTok=()=>{const i=$('#ght');if(!i)return;const t=i.value.trim();try{if(t)localStorage.setItem('gym_gh_token',t);else localStorage.removeItem('gym_gh_token')}catch(e){}i.value='';render()};
+const ghClrTok=()=>{try{localStorage.removeItem('gym_gh_token')}catch(e){}render()};
+const ghTest=async()=>{if(!ghTok()){alert('Save a GitHub token first');return}const ok=await ghUp();render();alert(ok?'Backup uploaded to GitHub':'Upload failed: '+(db.ghbkErr||'unknown error'))};
 // backup = current data + every photo currently on the phone (replaced or removed photos are not included)
 async function exp(){const im=await allImg(),o={...db,img:{}};for(const k in im){if(k.startsWith('bp:')&&!db.bph.includes(k.slice(3)))continue;if(!k.startsWith('bp:')&&!E[k]&&!db.cx[k])continue;o.img[k]=im[k]}const b=new Blob([JSON.stringify(o)],{type:'application/json'}),n='gym-backup-'+D()+'.json',f=new File([b],n,{type:'application/json'});
  if(navigator.canShare&&navigator.canShare({files:[f]})){try{await navigator.share({files:[f]})}catch(e){return}}else{const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=n;a.click()}
