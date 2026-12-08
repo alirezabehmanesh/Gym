@@ -644,5 +644,5 @@ function render(keep){const y=keep&&$('main')?$('main').scrollTop:0,s=v.s,m={arc
  if(s=='dlog'){BP='';const k=bpFor(v.d);if(k)gi('bp:'+k).then(u=>{const e=$('#bph');if(u&&e){BP=u;e.style.backgroundImage='url('+u+')';e.innerHTML=''}})}
  if(s=='slides'){const L=db.bph.slice().sort().reverse(),k=L[Math.min(v.n||0,L.length-1)];gi('bp:'+k).then(u=>{const e=$('#ssi');if(u&&e)e.src=u});const ss=$('#ss');if(ss){let x0=null;ss.ontouchstart=e=>x0=e.touches[0].clientX;ss.ontouchend=e=>{if(x0==null)return;const dx=e.changedTouches[0].clientX-x0;if(Math.abs(dx)>40)sgo(dx<0?1:-1);x0=null}}}}
 if(db.run){const r=db.run;v={s:'run',i:r.id,k:r.k,a:r.a,o:r.o}}
-render();try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist();navigator.serviceWorker&&navigator.serviceWorker.register('sw.js')}catch(e){}
+render();try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist();navigator.serviceWorker&&navigator.serviceWorker.register('sw.js').then(r=>{r.update();r.addEventListener('updatefound',()=>{const n=r.installing;n&&n.addEventListener('statechange',()=>{if(n.state=='activated'&&navigator.serviceWorker.controller)location.reload()})});navigator.serviceWorker.addEventListener('controllerchange',()=>location.reload())})}catch(e){}
 </script></body></html>
