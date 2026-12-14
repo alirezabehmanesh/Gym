@@ -230,7 +230,7 @@ const fd=d=>new Date(d+'T12:00:00').toLocaleDateString('en-GB',{weekday:'long',d
 const fn=n=>String(n),pl=(n,w)=>n+' '+w+(n==1?'':'s');
 const q=s=>JSON.stringify(s).replace(/'/g,'').replace(/"/g,'&quot;');
 // App version — bump APP_VER here AND the cache name in sw.js on every release.
-const APP_VER='gym-v30';
+const APP_VER='gym-v31';
 
 // ---------- body parts
 const A={uc:'Upper chest',um:'Mid chest',ul:'Lower chest',lat:'Lats',row:'Mid back',trap:'Traps',lb:'Lower back',sf:'Front delts',sm:'Side delts',sr:'Rear delts',tri:'Triceps',bi:'Biceps',fa:'Forearms',ff:'Forearm flexors',fb:'Forearm extensors',abs:'Abs',obl:'Obliques',nf:'Neck (front)',nb:'Neck (back)',quad:'Quads',ham:'Hamstrings',glu:'Glutes',add:'Adductors',abd:'Abductors',calf:'Calves',tib:'Tibialis'};
@@ -629,7 +629,9 @@ function sett(){return hdr('Settings')+`<div class="card"><b>Backup</b><small st
  <label style="display:flex;gap:8px;align-items:center;margin-top:6px;font-size:15px"><input type="checkbox" ${db.ghon?'checked':''} onchange="db.ghon=this.checked?1:0;save();if(db.ghon)ghAuto()"> Auto-backup after each finished training day</label>
  <small style="display:block;margin-top:6px">Last GitHub backup: ${db.ghbk?fd(db.ghbk):'never'}${db.ghbkErr?' · Error: '+db.ghbkErr:''}</small></div>
  <div class="sec">Rest timer</div><div class="card"><b>Default rest time</b><small style="display:block">Used for exercises where you haven’t picked a different time.</small>
- <div class="restrow" style="margin:10px 0 0"><label style="box-shadow:none;padding:0;background:none">Rest<select onchange="db.rdef=+this.value;save()">${RO.map(s=>`<option value="${s}" ${s==(+db.rdef||120)?'selected':''}>${fn(s)} sec</option>`).join('')}</select></label></div></div>
+ <div class="restrow" style="margin:10px 0 0"><label style="box-shadow:none;padding:0;background:none">Rest<select onchange="db.rdef=+this.value;save()">${RO.map(s=>`<option value="${s}" ${s==(+db.rdef||120)?'selected':''}>${fn(s)} sec</option>`).join('')}</select></label></div>
+ <button class="btn" onclick="pushTest()">Test push notification (5 sec)</button>
+ <small id="pushst" style="display:block;margin-top:6px">${localStorage.getItem('gym_push_sub')?'Push subscription saved on this phone':'Push subscription not saved yet'}</small></div>
  <div class="sec">Program</div><button class="btn" onclick="rdef()">Restore default 4-day program</button><button class="btn red" onclick="rall()">Reset everything to defaults</button>
  <p class="mute" style="text-align:center;margin-top:18px;font-size:12px">Gym Log · Version ${APP_VER.replace('gym-v','')} · data is stored only on this phone</p>`}
 const rall=()=>{if(!confirm('Reset every part of the app to defaults?\n\n• Default 4-day program\n• Name, muscle, max reps, weight scale and rest time of every exercise\n• Deleted exercises come back\n• Exercises you created that have no records are deleted\n\nRecords, old records and photos are kept.'))return;
@@ -696,10 +698,17 @@ const ensurePush=async()=>{try{if(!('serviceWorker' in navigator)||!('PushManage
  const reg=await navigator.serviceWorker.ready;
  let sub=await reg.pushManager.getSubscription();
  if(!sub)sub=await reg.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:b64u(PUSH_PUB)});
- localStorage.setItem('gym_push_sub',JSON.stringify(sub));return sub}catch(e){return null}};
+ localStorage.setItem('gym_push_sub',JSON.stringify(sub));return sub}catch(e){try{localStorage.setItem('gym_push_err',String(e&&e.message||e))}catch(x){}return null}};
 const schedPush=async r=>{try{const sub=await ensurePush();if(!sub)return;
  await fetch(PUSH_URL,{method:'POST',headers:{'content-type':'application/json'},keepalive:true,
  body:JSON.stringify({sub,delay:Math.max(1,Math.round((r.re-Date.now())/1000)),title:'Rest is over',body:'Start set '+SN[r.set+1],secret:PUSH_SEC})})}catch(e){}};
+const pushTest=async()=>{const el=$('#pushst');el.textContent='Testing…';
+ const sub=await ensurePush();
+ if(!sub){el.textContent='Push not active: '+(localStorage.getItem('gym_push_err')||('permission: '+(window.Notification?Notification.permission:'none')));return}
+ try{const r=await fetch(PUSH_URL,{method:'POST',headers:{'content-type':'application/json'},
+  body:JSON.stringify({sub,delay:5,title:'Gym test',body:'Push works — lock your phone now',secret:PUSH_SEC})});
+  const j=await r.json();el.textContent='Server: '+JSON.stringify(j)+' — lock the phone, notification in 5 sec'}
+ catch(e){el.textContent='Server error: '+e.message}};
 const lock=async()=>{try{if(navigator.wakeLock){if(WL)WL.release().catch(()=>{});WL=await navigator.wakeLock.request('screen')}}catch(e){}};
 const relLock=()=>{try{if(WL){WL.release();WL=null}}catch(e){}};
 const beep=()=>{try{[0,.35,.7].forEach(d=>{const o=AC.createOscillator(),g=AC.createGain(),t=AC.currentTime+d;o.frequency.value=880;o.connect(g);g.connect(AC.destination);g.gain.setValueAtTime(.4,t);g.gain.exponentialRampToValueAtTime(.001,t+.25);o.start(t);o.stop(t+.3)})}catch(e){}};
