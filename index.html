@@ -230,7 +230,7 @@ const fd=d=>new Date(d+'T12:00:00').toLocaleDateString('en-GB',{weekday:'long',d
 const fn=n=>String(n),pl=(n,w)=>n+' '+w+(n==1?'':'s');
 const q=s=>JSON.stringify(s).replace(/'/g,'').replace(/"/g,'&quot;');
 // App version — bump APP_VER here AND the cache name in sw.js on every release.
-const APP_VER='gym-v27';
+const APP_VER='gym-v28';
 
 // ---------- body parts
 const A={uc:'Upper chest',um:'Mid chest',ul:'Lower chest',lat:'Lats',row:'Mid back',trap:'Traps',lb:'Lower back',sf:'Front delts',sm:'Side delts',sr:'Rear delts',tri:'Triceps',bi:'Biceps',fa:'Forearms',ff:'Forearm flexors',fb:'Forearm extensors',abs:'Abs',obl:'Obliques',nf:'Neck (front)',nb:'Neck (back)',quad:'Quads',ham:'Hamstrings',glu:'Glutes',add:'Adductors',abd:'Abductors',calf:'Calves',tib:'Tibialis'};
@@ -336,7 +336,7 @@ const SV={P2:rng(0,150,2.5),P1:rng(2.5,50,2.5),DB:[...rng(1,10,1),...rng(12,40,2
 const SCK=['P2','P1','DB','C1','C2','C3','M3','H','LC'];
 const SCN={P2:'Plates · both sides',P1:'Plates · single',DB:'Dumbbells',C1:'Cable stack 1 (triceps/abs)',C2:'Cable stack 2 (lat/row)',C3:'Adjustable cable',M3:'3-in-1 machine',H:'Hip / row machine',LC:'Leg curl/extension'};
 const SCH={P2:'2.5 kg steps · weight of plates on each side',P1:'2.5 kg steps · one plate, not two-sided',DB:'1 kg steps up to 10, then 2 kg up to 40 · weight of each dumbbell',C1:'Glute kickback and assist machines stop at 68',C2:'Lat pulldown, cable row, rear delt and pec fly stop at 134 · leg extension and converging chest press at 113',C3:'Adjustable cable station',M3:'3-in-1 press machine',H:'Seated row machine and single-arm cable row stop at 97',LC:'Two-way leg curl / extension machine'};
-const SCD={},CAP={};[['P2','pic ibb vb fbb bar pll plr smr smt smgm sp smg bcb fob hk lp ps sml smdl gt sc scr'],['P1','nf nb'],['DB','hy lrd dsl tw'],['C1','da chin csp tp to cr ccr pl gk'],['C2','cp fly lat csr rd hl le'],['C3','cf sh cut pt lr fp rcf bc hc fo wc pal ti'],['M3','inc cp3 sp3'],['H','row sar ad ab'],['LC','sl']].forEach(([c,s])=>s.split(' ').forEach(i=>SCD[i]=c));
+const SCD={},CAP={};[['P2','pic ibb vb fbb bar pll plr smr smt smgm sp smg bcb fob hk lp ps sml smdl sc scr'],['P1','nf nb gt'],['DB','hy lrd dsl tw'],['C1','da chin csp tp to cr ccr pl gk'],['C2','cp fly lat csr rd hl le'],['C3','cf sh cut pt lr fp rcf bc hc fo wc pal ti'],['M3','inc cp3 sp3'],['H','row sar ad ab'],['LC','sl']].forEach(([c,s])=>s.split(' ').forEach(i=>SCD[i]=c));
 [[68,'da chin gk'],[113,'cp le'],[134,'fly lat csr rd'],[97,'row sar']].forEach(([n,s])=>s.split(' ').forEach(i=>CAP[i]=n));
 const scOf=id=>db.sc[id]||SCD[id]||'P2';
 const scVals=id=>{const c=scOf(id),v=SV[c];return(!db.sc[id]||db.sc[id]==SCD[id])&&CAP[id]?v.filter(x=>x<=CAP[id]):v};
