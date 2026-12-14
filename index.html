@@ -230,7 +230,7 @@ const fd=d=>new Date(d+'T12:00:00').toLocaleDateString('en-GB',{weekday:'long',d
 const fn=n=>String(n),pl=(n,w)=>n+' '+w+(n==1?'':'s');
 const q=s=>JSON.stringify(s).replace(/'/g,'').replace(/"/g,'&quot;');
 // App version — bump APP_VER here AND the cache name in sw.js on every release.
-const APP_VER='gym-v29';
+const APP_VER='gym-v30';
 
 // ---------- body parts
 const A={uc:'Upper chest',um:'Mid chest',ul:'Lower chest',lat:'Lats',row:'Mid back',trap:'Traps',lb:'Lower back',sf:'Front delts',sm:'Side delts',sr:'Rear delts',tri:'Triceps',bi:'Biceps',fa:'Forearms',ff:'Forearm flexors',fb:'Forearm extensors',abs:'Abs',obl:'Obliques',nf:'Neck (front)',nb:'Neck (back)',quad:'Quads',ham:'Hamstrings',glu:'Glutes',add:'Adductors',abd:'Abductors',calf:'Calves',tib:'Tibialis'};
@@ -453,7 +453,7 @@ function run(){const r=db.run;if(!r)return intro();const id=r.id,L=lanes(id),M=m
   h+=`<div class="stt">Set ${SN[r.set]}</div>`;
   h+=`<div class="prev">${pvv?'Last time in this set: '+L.map((ln,j)=>(ln?ln+' ':'')+repPh(id,(pvv.rp[j]||[])[r.set])).join(' · ')+' reps':'No history for this set'}${isNW(id)?' · to failure':' · max '+fn(M)}${side(id)?' (per side)':''}</div>`;
   h+=runWeightCard(id,r,L);
-  h+=L.map((ln,j)=>{const last=pvv&&(pvv.rp[j]||[])[r.set]!=null?pvv.rp[j][r.set]:null;const cur=r.rp[j][r.set]!=null?r.rp[j][r.set]:(last!=null?last:M);return`<div class="repin"><small>Reps done${ln?' · '+ln:''}</small><div class="wwrap">${wheel('rp'+j,REPS,String(cur))}</div><span class="unit">reps · last: ${repPh(id,last)}</span></div>`}).join('');
+  h+=L.map((ln,j)=>{const last=pvv&&(pvv.rp[j]||[])[r.set]!=null?pvv.rp[j][r.set]:null;const cur=r.rp[j][r.set]!=null?r.rp[j][r.set]:(last!=null?last:M);return`<div class="repin"><small>Reps done${ln?' · '+ln:''}</small><div class="wwrap">${wheel('rp'+j,isNW(id)?REPS:REPS.slice(0,M+1),String(Math.min(cur,isNW(id)?60:M)))}</div><span class="unit">reps · last: ${repPh(id,last)}</span></div>`}).join('');
   h+=`<button class="btn pri big" onclick="doneSet()">${r.set<2?'Rest':'Finish exercise'}</button>`;
  }else{const left=r.re-Date.now(),dn=left<=0;
   h+=`<div class="stt" style="font-size:24px">${dn?'Rest over':'Rest'}</div>`;
