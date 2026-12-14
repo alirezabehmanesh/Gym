@@ -230,7 +230,7 @@ const fd=d=>new Date(d+'T12:00:00').toLocaleDateString('en-GB',{weekday:'long',d
 const fn=n=>String(n),pl=(n,w)=>n+' '+w+(n==1?'':'s');
 const q=s=>JSON.stringify(s).replace(/'/g,'').replace(/"/g,'&quot;');
 // App version — bump APP_VER here AND the cache name in sw.js on every release.
-const APP_VER='gym-v28';
+const APP_VER='gym-v29';
 
 // ---------- body parts
 const A={uc:'Upper chest',um:'Mid chest',ul:'Lower chest',lat:'Lats',row:'Mid back',trap:'Traps',lb:'Lower back',sf:'Front delts',sm:'Side delts',sr:'Rear delts',tri:'Triceps',bi:'Biceps',fa:'Forearms',ff:'Forearm flexors',fb:'Forearm extensors',abs:'Abs',obl:'Obliques',nf:'Neck (front)',nb:'Neck (back)',quad:'Quads',ham:'Hamstrings',glu:'Glutes',add:'Adductors',abd:'Abductors',calf:'Calves',tib:'Tibialis'};
@@ -439,7 +439,7 @@ function intro(){const id=v.i,e=X(id),L=lanes(id),W=nextW(id),r=db.run,l=lst(id)
  h+=`<button class="btn pri big" onclick="start()">${r&&r.id==id?'Continue exercise':'Start'}</button>`;
  h+=lastSession(id);
  return h+histBlock(id)}
-function start(){const id=v.i,r=db.run;if(r&&r.id==id)return go('run',ctx());
+function start(){ensurePush();const id=v.i,r=db.run;if(r&&r.id==id)return go('run',ctx());
  if(r&&!confirm('"'+X(r.id)[0]+'" is in progress. Drop it and start this one?'))return;
  const w=isNW(id)?['0']:lanes(id).map((_,j)=>String(whVal('nw'+j)));
  stopTick();db.run={id,k:v.k||'',a:v.a||'',o:v.o||'lib',d:D(),w,rp:lanes(id).map(()=>[]),set:0,ph:'set'};save();go('run',ctx())}
@@ -470,7 +470,7 @@ const ewSave=()=>{const r=db.run;lanes(r.id).forEach((_,j)=>r.w[j]=String(whVal(
 function doneSet(){const r=db.run,L=lanes(r.id),vals=L.map((_,j)=>String(whVal('rp'+j)));
  if(vals.some(x=>x===''||isNaN(+x)))return alert('Enter the reps for this set');
  vals.forEach((x,j)=>r.rp[j][r.set]=Math.max(0,Math.round(+x)));
- if(r.set<2){r.ph='rest';r.rt=restOf(r.id);r.rs=Date.now();r.re=r.rs+r.rt*1000;r.fd=0;save();try{AC=AC||new(window.AudioContext||window.webkitAudioContext)();AC.resume()}catch(e){}askN();lock();startTick();render()}
+ if(r.set<2){r.ph='rest';r.rt=restOf(r.id);r.rs=Date.now();r.re=r.rs+r.rt*1000;r.fd=0;save();try{AC=AC||new(window.AudioContext||window.webkitAudioContext)();AC.resume()}catch(e){}askN();lock();schedPush(r);startTick();render()}
  else finishRun()}
 const nextSet=()=>{const r=db.run;(r.rtk=r.rtk||[])[r.set]=Math.round((Date.now()-(r.rs||Date.now()))/1000);r.set++;r.ph='set';save();render()};
 const skipRest=()=>{const r=db.run;r.fd=1;stopTick();relLock();nextSet()};
@@ -688,6 +688,18 @@ async function si(id,f){if(!f)return;try{const im=await createImageBitmap(f,{ima
 // ---------- rest timer between sets (sound + vibration + notification)
 let TI=0,AC=null,WL=null;
 const askN=()=>{try{if('Notification' in window&&Notification.permission=='default')Notification.requestPermission()}catch(e){}};
+const PUSH_URL='https://gym-push-alireza-d775.vercel.app/api/schedule',PUSH_PUB='BNGdxkmam6E1mHu7rOlmnr0os7SzckNZHgzepT71p0q9ugOatuTOM_IbB57674jvpkPwnLVBMda13eFdQ8Jp9hE',PUSH_SEC='0a3951063f4ca8bc0021c152ecd006c8';
+const b64u=s=>{const p='='.repeat((4-s.length%4)%4),b=(s+p).replace(/-/g,'+').replace(/_/g,'/'),r=atob(b);return Uint8Array.from(r,c=>c.charCodeAt(0))};
+const ensurePush=async()=>{try{if(!('serviceWorker' in navigator)||!('PushManager' in window))return null;
+ if(Notification.permission=='default')await Notification.requestPermission();
+ if(Notification.permission!='granted')return null;
+ const reg=await navigator.serviceWorker.ready;
+ let sub=await reg.pushManager.getSubscription();
+ if(!sub)sub=await reg.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:b64u(PUSH_PUB)});
+ localStorage.setItem('gym_push_sub',JSON.stringify(sub));return sub}catch(e){return null}};
+const schedPush=async r=>{try{const sub=await ensurePush();if(!sub)return;
+ await fetch(PUSH_URL,{method:'POST',headers:{'content-type':'application/json'},keepalive:true,
+ body:JSON.stringify({sub,delay:Math.max(1,Math.round((r.re-Date.now())/1000)),title:'Rest is over',body:'Start set '+SN[r.set+1],secret:PUSH_SEC})})}catch(e){}};
 const lock=async()=>{try{if(navigator.wakeLock){if(WL)WL.release().catch(()=>{});WL=await navigator.wakeLock.request('screen')}}catch(e){}};
 const relLock=()=>{try{if(WL){WL.release();WL=null}}catch(e){}};
 const beep=()=>{try{[0,.35,.7].forEach(d=>{const o=AC.createOscillator(),g=AC.createGain(),t=AC.currentTime+d;o.frequency.value=880;o.connect(g);g.connect(AC.destination);g.gain.setValueAtTime(.4,t);g.gain.exponentialRampToValueAtTime(.001,t+.25);o.start(t);o.stop(t+.3)})}catch(e){}};
@@ -697,7 +709,8 @@ const startTick=()=>{if(!TI)TI=setInterval(rtick,100)},stopTick=()=>{if(TI){clea
 function rtick(){const r=db.run;if(!r||r.ph!='rest'){stopTick();return}const left=r.re-Date.now();
  if(left>0){if(v.s=='run'){const g=$('#rr'),n=$('#rn');if(g)g.style.strokeDashoffset=RC2*(1-left/(r.rt*1000));const s=Math.ceil(left/1000);if(n&&n.dataset.s!=s){n.dataset.s=s;n.textContent=tf(s);n.classList.remove('tickp');void n.offsetWidth;n.classList.add('tickp')}}}
  else{stopTick();if(!r.fd){r.fd=1;save();fin(r.set+1)}if(v.s=='run')render()}}
-document.addEventListener('visibilitychange',()=>{if(!document.hidden&&db.run&&db.run.ph=='rest'){rtick();if(db.run&&db.run.re>Date.now())startTick()}});
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&db.run&&db.run.ph=='rest'){lock();rtick();if(db.run&&db.run.re>Date.now())startTick()}});
+try{navigator.serviceWorker&&navigator.serviceWorker.addEventListener('message',e=>{if(e.data&&e.data.go=='run'&&db.run){const r=db.run;v={s:'run',i:r.id,k:r.k,a:r.a,o:r.o};render()}})}catch(e){}
 
 // ---------- shell
 const IC={home:'<path d="M13 2L4 14h7l-1 8 9-12h-7z"/>',prog:'<rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4v2h6V4M12 10v6M9 13h6"/>',lib:'<path d="M6 8v8M3 10v4M18 8v8M21 10v4M6 12h12"/>',hist:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',set:'<path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle cx="16" cy="7" r="2"/><circle cx="8" cy="17" r="2"/>'};
